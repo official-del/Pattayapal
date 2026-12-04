@@ -153,26 +153,26 @@ function Friends() {
   };
 
   if (loading && !friends.length) {
-    return <PremiumLoader text="Loading Friends..." subtext="Preparing your creator network." />;
+    return <PremiumLoader fullScreen={false} text="Loading Friends..." subtext="Preparing your creator network." />;
   }
 
   const friendIds = new Set(friends.map((friend) => friend._id));
   const tabs = [
-    { id: 'search', label: 'Find friends', count: searchResults.length, icon: <FiSearch /> },
-    { id: 'requests', label: 'Requests', count: friendRequests.length, icon: <FiUserPlus /> },
-    { id: 'friends', label: 'Friends', count: friends.length, icon: <FiUsers /> },
+    { id: 'search', label: 'Find friends', count: searchResults.length, icon: <FiSearch size={13} /> },
+    { id: 'requests', label: 'Requests', count: friendRequests.length, icon: <FiUserPlus size={13} /> },
+    { id: 'friends', label: 'Friends', count: friends.length, icon: <FiUsers size={13} /> },
   ];
 
-  const containerVariants = { hidden: { opacity: 0 }, show: { opacity: 1, transition: { staggerChildren: 0.045 } } };
-  const itemVariants = { hidden: { y: 14, opacity: 0 }, show: { y: 0, opacity: 1, transition: { duration: 0.22, ease: [0.22, 1, 0.36, 1] } } };
+  const containerVariants = { hidden: { opacity: 0 }, show: { opacity: 1, transition: { staggerChildren: 0.03 } } };
+  const itemVariants = { hidden: { y: 10, opacity: 0 }, show: { y: 0, opacity: 1, transition: { duration: 0.18, ease: [0.22, 1, 0.36, 1] } } };
 
   return (
     <main className="friends-page">
       <header className="friends-hero">
         <div className="friends-hero-copy">
-          <div className="friends-kicker"><FiGlobe size={16} /><span>Friend Station</span></div>
+          <div className="friends-kicker"><FiGlobe size={13} /><span>Friend Station</span></div>
           <h1>Friends</h1>
-          <p>Build your creator network, manage requests, and keep frequent collaborators one click away.</p>
+          <p>Build your creator network, manage requests, and keep collaborators close.</p>
         </div>
         <div className="friends-hero-hud">
           <span>Network</span>
@@ -339,8 +339,8 @@ function PersonRow({ person, itemVariants, meta, action, onAction, onAccept, onR
 
   return (
     <motion.article variants={itemVariants} className="friends-row-card">
-      <ProfileFrame rank={rank} points={person.points || 0} size="68px" showBadge>
-        <img src={person.profileImage?.url ? getFullUrl(person.profileImage.url) : 'https://via.placeholder.com/70'} alt={name} />
+      <ProfileFrame rank={rank} points={person.points || 0} size="46px" showBadge={false} showXpRing={false}>
+        <img src={person.profileImage?.url ? getFullUrl(person.profileImage.url) : 'https://via.placeholder.com/56'} alt={name} />
       </ProfileFrame>
 
       <div className="friends-person-copy">
@@ -357,13 +357,13 @@ function PersonRow({ person, itemVariants, meta, action, onAction, onAccept, onR
       </div>
 
       <div className="friends-actions">
-        {action === 'friend' && <span className="friends-status is-green"><FiCheck size={13} /> Friend</span>}
-        {action === 'sent' && <span className="friends-status"><FiActivity size={13} /> Sent</span>}
-        {action === 'add' && <button type="button" className="friends-icon-btn is-primary" onClick={onAction} aria-label={`Add ${name}`}><FiUserPlus size={17} /></button>}
+        {action === 'friend' && <span className="friends-status is-green"><FiCheck size={12} /> Friend</span>}
+        {action === 'sent' && <span className="friends-status"><FiActivity size={12} /> Sent</span>}
+        {action === 'add' && <button type="button" className="friends-icon-btn is-primary" onClick={onAction} aria-label={`Add ${name}`}><FiUserPlus size={15} /></button>}
         {action === 'request' && (
           <>
-            <button type="button" className="friends-primary-btn" onClick={onAccept}><FiCheck size={15} /> Accept</button>
-            <button type="button" className="friends-icon-btn is-danger" onClick={onReject} aria-label={`Reject ${name}`}><FiX size={17} /></button>
+            <button type="button" className="friends-primary-btn" onClick={onAccept}><FiCheck size={14} /> Accept</button>
+            <button type="button" className="friends-icon-btn is-danger" onClick={onReject} aria-label={`Reject ${name}`}><FiX size={15} /></button>
           </>
         )}
       </div>
@@ -378,16 +378,19 @@ function PersonCard({ friend, itemVariants, onRemove }) {
 
   return (
     <motion.article variants={itemVariants} className="friend-card">
-      <div className="friend-card-signal"><FiActivity size={14} /></div>
-      <ProfileFrame rank={rank} points={friend.points || 0} size="92px" showBadge>
-        <img src={friend.profileImage?.url ? getFullUrl(friend.profileImage.url) : 'https://via.placeholder.com/100'} alt={name} />
-      </ProfileFrame>
-      <h3>{name}</h3>
-      <p>{profession}</p>
+      <div className="friend-card-avatar">
+        <ProfileFrame rank={rank} points={friend.points || 0} size="54px" showBadge={false} showXpRing={false}>
+          <img src={friend.profileImage?.url ? getFullUrl(friend.profileImage.url) : 'https://via.placeholder.com/64'} alt={name} />
+        </ProfileFrame>
+      </div>
+      <div className="friend-card-copy">
+        <h3>{name}</h3>
+        <p>{profession}</p>
+      </div>
       <div className="friend-card-actions">
         <Link to={`/profile/${friend._id}`}>Profile</Link>
         <button type="button" onClick={() => onRemove(friend._id, name)} aria-label={`Remove ${name}`}>
-          <FiTrash2 size={16} />
+          <FiTrash2 size={14} />
         </button>
       </div>
     </motion.article>

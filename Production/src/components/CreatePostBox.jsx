@@ -173,17 +173,18 @@ function CreatePostBox({ onPostCreated }) {
             onClick={() => !isSubmitting && setIsModalOpen(false)}
           >
             <motion.div
-              className="post-modal-content glass"
-              initial={{ scale: 0.95, y: 20, opacity: 0 }}
+              className="post-modal-content"
+              initial={{ scale: 0.97, y: 14, opacity: 0 }}
               animate={{ scale: 1, y: 0, opacity: 1 }}
-              exit={{ scale: 0.95, y: 20, opacity: 0 }}
+              exit={{ scale: 0.97, y: 14, opacity: 0 }}
+              transition={{ duration: 0.18, ease: [0.16, 1, 0.3, 1] }}
               onClick={(e) => e.stopPropagation()}
             >
               {/* Modal Header */}
               <div className="post-modal-header">
                 <h3>สร้างโพสต์ใหม่</h3>
-                <button className="close-modal-btn" onClick={() => !isSubmitting && setIsModalOpen(false)} disabled={isSubmitting}>
-                  <FiX size={24} />
+                <button className="close-modal-btn" onClick={() => !isSubmitting && setIsModalOpen(false)} disabled={isSubmitting} aria-label="ปิดหน้าต่างสร้างโพสต์">
+                  <FiX size={18} />
                 </button>
               </div>
 
@@ -191,7 +192,7 @@ function CreatePostBox({ onPostCreated }) {
               <div className="post-modal-body">
                 <div className="post-author-info">
                   <img src={userInfo?.profileImage?.url ? (getFullUrl(userInfo.profileImage.url) + `?t=${profileUpdateTag}`) : 'https://via.placeholder.com/60'} alt="Profile" />
-                  <div>
+                  <div className="post-author-text">
                     <span className="author-name">{userInfo?.name || 'User'}</span>
                     <span className="author-role">{userInfo?.profession || 'Member'}</span>
                   </div>
@@ -216,17 +217,19 @@ function CreatePostBox({ onPostCreated }) {
                 >
                   {mediaPreview.length === 0 ? (
                     <div className="empty-drop-zone">
-                      <div className="upload-icons">
-                        <FiUploadCloud size={28} />
+                      <div className="empty-drop-head">
+                        <span className="upload-icons">
+                          <FiUploadCloud size={20} />
+                        </span>
+                        <p>เพิ่มรูปภาพหรือวิดีโอประกอบโพสต์</p>
                       </div>
-                      <p>แตะหรือลากรูปภาพ/วิดีโอมาวางที่นี่</p>
                       <div className="upload-buttons">
                         <button onClick={() => imageInputRef.current.click()} type="button" className="photo-btn">
-                          <FiImage size={17} />
+                          <FiImage size={15} />
                           <span>เลือกรูปภาพ</span>
                         </button>
                         <button onClick={() => videoInputRef.current.click()} type="button" className="video-btn">
-                          <FiVideo size={17} />
+                          <FiVideo size={15} />
                           <span>เลือกวิดีโอ</span>
                         </button>
                       </div>
@@ -317,129 +320,121 @@ function CreatePostBox({ onPostCreated }) {
       </AnimatePresence>
 
       <style>{`
-        /* ── TRIGGER BOX (Premium Capsule Design) ── */
+        /* ── TRIGGER BOX (Compact Modern Pixel) ── */
         .create-post-trigger {
           width: 100%;
-          margin-bottom: 0px;
-          cursor: text;
+          margin-bottom: 0;
+          cursor: pointer;
           position: relative;
           z-index: 10;
         }
         .trigger-content {
           display: flex;
           align-items: center;
-          gap: 14px;
-          background: linear-gradient(145deg, rgba(22,22,24,0.8), rgba(12,12,14,0.9)) !important;
-          padding: 10px 14px !important;
-          border-radius: 100px !important; /* Capsule shape */
-          border: 1px solid rgba(255,255,255,0.06) !important;
-          box-shadow: 0 8px 32px rgba(0,0,0,0.4), inset 0 1px 1px rgba(255,255,255,0.04) !important;
-          transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
-          backdrop-filter: blur(16px) !important;
+          gap: 10px;
+          background: var(--surface-1, #0a0a0a) !important;
+          backdrop-filter: none !important;
+          -webkit-backdrop-filter: none !important;
+          padding: 8px 10px !important;
+          border-radius: var(--pixel-radius, 8px) !important;
+          border: 1px solid rgba(255, 255, 255, 0.12) !important;
+          box-shadow: none !important;
+          transition: border-color 0.16s var(--ease-out, cubic-bezier(0.16, 1, 0.3, 1)), background-color 0.16s var(--ease-out, cubic-bezier(0.16, 1, 0.3, 1));
         }
         .trigger-content:hover {
-          background: linear-gradient(145deg, rgba(28,28,30,0.9), rgba(16,16,18,0.95)) !important;
-          border-color: rgba(168, 85, 247, 0.3) !important;
-          box-shadow: 0 12px 40px rgba(168, 85, 247, 0.15), inset 0 1px 1px rgba(255,255,255,0.08) !important;
-          transform: translateY(-2px);
+          background: #0f0f12 !important;
+          border-color: rgba(255, 87, 51, 0.36) !important;
         }
         .profile-pic-wrapper {
-          width: 42px;
-          height: 42px;
-          border-radius: 50%;
-          padding: 2px;
-          background: linear-gradient(135deg, #a855f7, #ec4899);
+          width: 36px;
+          height: 36px;
+          border-radius: 8px;
+          padding: 0;
+          background: #141416;
+          border: 1px solid rgba(255, 87, 51, 0.42);
           flex-shrink: 0;
-          box-shadow: 0 4px 12px rgba(168, 85, 247, 0.3);
+          overflow: hidden;
         }
         .profile-pic-wrapper img {
           width: 100%;
           height: 100%;
           object-fit: cover;
-          border-radius: 50%;
-          border: 2px solid #0f0f13;
+          border-radius: 7px;
+          border: none;
+          display: block;
         }
         .trigger-input-fake {
           flex: 1;
-          color: rgba(255,255,255,0.4);
-          font-size: 15px;
-          font-weight: 400;
-          padding: 8px 12px;
-          transition: color 0.3s;
+          min-width: 0;
+          color: var(--text-muted, rgba(255, 255, 255, 0.58));
+          font-size: clamp(0.78rem, 2.8vw, 0.875rem);
+          font-weight: 500;
+          padding: 7px 10px;
+          background: rgba(255, 255, 255, 0.035);
+          border: 1px solid rgba(255, 255, 255, 0.07);
+          border-radius: 6px;
+          transition: color 0.16s var(--ease-out, ease), border-color 0.16s var(--ease-out, ease);
           white-space: nowrap;
           overflow: hidden;
           text-overflow: ellipsis;
+          cursor: text;
         }
         .trigger-content:hover .trigger-input-fake {
-          color: rgba(255,255,255,0.7);
+          color: rgba(255, 255, 255, 0.8);
+          border-color: rgba(255, 255, 255, 0.12);
         }
         .trigger-actions {
           display: flex;
           gap: 6px;
-          padding-right: 4px;
+          flex-shrink: 0;
         }
         .action-circle-btn {
-          width: 40px;
-          height: 40px;
-          border-radius: 50%;
+          width: 36px;
+          height: 36px;
+          border-radius: 8px;
           display: flex;
           align-items: center;
           justify-content: center;
-          background: rgba(255,255,255,0.03);
-          border: 1px solid transparent;
-          color: rgba(255,255,255,0.6);
+          background: rgba(255, 255, 255, 0.04);
+          border: 1px solid rgba(255, 255, 255, 0.1);
+          color: rgba(255, 255, 255, 0.72);
           cursor: pointer;
-          transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+          transition: border-color 0.16s var(--ease-out, ease), background-color 0.16s var(--ease-out, ease), color 0.16s var(--ease-out, ease);
         }
-        .action-circle-btn.media-btn:hover { 
-          background: rgba(56, 189, 248, 0.1); 
-          color: #38bdf8; 
-          border-color: rgba(56, 189, 248, 0.2); 
-          transform: scale(1.1) rotate(-5deg);
-        }
-        .action-circle-btn.video-btn:hover { 
-          background: rgba(168, 85, 247, 0.1); 
-          color: #a855f7; 
-          border-color: rgba(168, 85, 247, 0.2); 
-          transform: scale(1.1) rotate(5deg);
+        .action-circle-btn.media-btn:hover,
+        .action-circle-btn.video-btn:hover {
+          background: rgba(255, 87, 51, 0.12);
+          color: var(--accent, #ff5733);
+          border-color: rgba(255, 87, 51, 0.4);
         }
 
         /* ── MODAL OVERLAY ── */
         .post-modal-overlay {
           position: fixed;
           inset: 0;
-          background: rgba(4, 4, 6, 0.75);
-          backdrop-filter: blur(12px);
-          -webkit-backdrop-filter: blur(12px);
+          background: rgba(4, 4, 6, 0.78);
+          backdrop-filter: blur(8px);
+          -webkit-backdrop-filter: blur(8px);
           z-index: 99999;
           display: flex;
           align-items: center;
           justify-content: center;
-          padding: 20px;
+          padding: 16px;
         }
 
-        /* ── MODAL CONTENT (Ultra Premium Glass) ── */
+        /* ── MODAL CONTENT (Compact Modern Pixel) ── */
         .post-modal-content {
           width: 100%;
-          max-width: 640px;
-          background: linear-gradient(165deg, rgba(22, 22, 26, 0.95) 0%, rgba(14, 14, 17, 0.98) 100%) !important;
-          border: 1px solid rgba(255, 255, 255, 0.08) !important;
-          border-radius: 24px !important;
-          box-shadow: 0 30px 60px rgba(0,0,0,0.6), inset 0 1px 0 rgba(255,255,255,0.1) !important;
+          max-width: 520px;
+          background: #0d0d10;
+          border: 1px solid rgba(255, 255, 255, 0.14);
+          border-radius: 12px;
+          box-shadow: 0 20px 50px rgba(0, 0, 0, 0.65);
           display: flex;
           flex-direction: column;
-          max-height: 85vh;
+          max-height: 86dvh;
           overflow: hidden;
           position: relative;
-        }
-        /* Top Glow Accent */
-        .post-modal-content::before {
-          content: '';
-          position: absolute;
-          top: 0; left: 10%; right: 10%;
-          height: 1px;
-          background: linear-gradient(90deg, transparent, rgba(168,85,247,0.5), transparent);
-          z-index: 1;
         }
 
         /* ── HEADER ── */
@@ -447,224 +442,221 @@ function CreatePostBox({ onPostCreated }) {
           display: flex;
           align-items: center;
           justify-content: space-between;
-          padding: 20px 28px;
-          border-bottom: 1px solid rgba(255,255,255,0.04);
+          gap: 10px;
+          padding: 12px 16px;
+          border-bottom: 1px solid rgba(255, 255, 255, 0.08);
           position: relative;
           z-index: 2;
         }
         .post-modal-header h3 {
           margin: 0;
-          font-size: 18px;
+          font-family: var(--font-main);
+          font-size: clamp(0.9375rem, 3.2vw, 1.05rem) !important;
           font-weight: 700;
-          letter-spacing: -0.02em;
-          background: linear-gradient(90deg, #fff, #a8a8b3);
-          -webkit-background-clip: text;
-          -webkit-text-fill-color: transparent;
+          line-height: 1.3 !important;
+          letter-spacing: 0;
+          color: #ffffff;
         }
         .close-modal-btn {
-          background: rgba(255,255,255,0.04);
-          border: 1px solid rgba(255,255,255,0.04);
-          color: rgba(255,255,255,0.5);
-          width: 36px;
-          height: 36px;
-          border-radius: 50%;
+          background: rgba(255, 255, 255, 0.05);
+          border: 1px solid rgba(255, 255, 255, 0.12);
+          color: rgba(255, 255, 255, 0.75);
+          width: 34px;
+          height: 34px;
+          flex-shrink: 0;
+          border-radius: 8px;
           display: flex;
           align-items: center;
           justify-content: center;
           cursor: pointer;
-          transition: all 0.2s ease;
+          transition: background-color 0.16s ease, color 0.16s ease, border-color 0.16s ease;
         }
         .close-modal-btn:hover {
-          background: rgba(239, 68, 68, 0.15);
+          background: rgba(239, 68, 68, 0.14);
           color: #ef4444;
-          border-color: rgba(239, 68, 68, 0.3);
-          transform: scale(1.05);
+          border-color: rgba(239, 68, 68, 0.35);
         }
 
         /* ── BODY ── */
         .post-modal-body {
-          padding: 24px 28px;
+          padding: 14px 16px;
           overflow-y: auto;
           flex: 1;
           display: flex;
           flex-direction: column;
-          gap: 20px;
+          gap: 12px;
           min-height: 0;
         }
-        
+
         .post-author-info {
           display: flex;
           align-items: center;
-          gap: 14px;
+          gap: 10px;
+          min-width: 0;
         }
         .post-author-info img {
-          width: 46px;
-          height: 46px;
-          border-radius: 50%;
+          width: 36px;
+          height: 36px;
+          border-radius: 8px;
           object-fit: cover;
-          border: 2px solid rgba(255,255,255,0.05);
+          border: 1px solid rgba(255, 255, 255, 0.14);
+          flex-shrink: 0;
+        }
+        .post-author-text {
+          min-width: 0;
+          display: flex;
+          flex-direction: column;
+          gap: 1px;
         }
         .post-author-info .author-name {
           display: block;
           font-weight: 600;
           color: #fff;
-          font-size: 16px;
-          letter-spacing: -0.01em;
+          font-size: clamp(0.84rem, 3vw, 0.9375rem);
+          line-height: 1.25;
+          overflow: hidden;
+          text-overflow: ellipsis;
+          white-space: nowrap;
         }
         .post-author-info .author-role {
           display: block;
-          font-size: 13px;
-          background: linear-gradient(90deg, #a855f7, #ec4899);
-          -webkit-background-clip: text;
-          -webkit-text-fill-color: transparent;
-          font-weight: 500;
-          margin-top: 2px;
+          font-size: clamp(0.7rem, 2.4vw, 0.75rem);
+          color: var(--accent, #ff5733);
+          font-weight: 600;
+          line-height: 1.2;
         }
 
-        /* ── TEXTAREA ── */
+        /* ── TEXTAREA (Single Clean Focus Ring) ── */
         .post-textarea {
           width: 100%;
-          min-height: 100px;
-          background: transparent;
-          border: none;
+          min-height: 92px;
+          background: rgba(255, 255, 255, 0.03);
+          border: 1px solid rgba(255, 255, 255, 0.12);
+          border-radius: 8px;
+          padding: 10px 12px;
           color: #f3f4f6;
-          font-size: 17px;
-          line-height: 1.6;
+          font-size: clamp(0.84rem, 3vw, 0.9375rem);
+          line-height: 1.55;
           resize: none;
           outline: none;
           font-family: inherit;
+          transition: border-color 0.16s ease, background-color 0.16s ease, box-shadow 0.16s ease;
+        }
+        .post-textarea:focus,
+        .post-textarea:focus-visible {
+          outline: none;
+          border-color: rgba(255, 87, 51, 0.72);
+          background: rgba(255, 255, 255, 0.045);
+          box-shadow: 0 0 0 2px rgba(255, 87, 51, 0.16);
         }
         .post-textarea::placeholder {
-          color: rgba(255,255,255,0.25);
+          color: rgba(255, 255, 255, 0.48);
           font-weight: 400;
         }
 
-        /* ── DRAG & DROP ZONE (Advanced) ── */
+        /* ── DRAG & DROP ZONE ── */
         .drag-drop-zone {
           width: 100%;
-          border: 2px dashed rgba(255,255,255,0.08);
-          border-radius: 16px;
-          transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-          background: rgba(0,0,0,0.15);
+          border: 1px dashed rgba(255, 255, 255, 0.16);
+          border-radius: 8px;
+          transition: border-color 0.16s ease, background-color 0.16s ease;
+          background: rgba(255, 255, 255, 0.02);
           overflow: hidden;
           position: relative;
         }
-        .drag-drop-zone::before {
-          content: '';
-          position: absolute;
-          inset: 0;
-          background: radial-gradient(circle at center, rgba(168,85,247,0.1) 0%, transparent 70%);
-          opacity: 0;
-          transition: opacity 0.3s ease;
-          pointer-events: none;
-        }
         .drag-drop-zone.dragging {
-          border-color: #a855f7;
-          background: rgba(168, 85, 247, 0.03);
-          transform: scale(1.01);
-        }
-        .drag-drop-zone.dragging::before {
-          opacity: 1;
+          border-color: var(--accent, #ff5733);
+          background: rgba(255, 87, 51, 0.06);
         }
         .drag-drop-zone.has-media {
-          border: 1px solid rgba(255,255,255,0.05);
+          border: 1px solid rgba(255, 255, 255, 0.1);
           background: transparent;
         }
-        
+
         .empty-drop-zone {
           display: flex;
           flex-direction: column;
-          align-items: center;
-          justify-content: center;
-          padding: 18px 16px;
+          align-items: stretch;
+          padding: 12px;
           gap: 10px;
-          text-align: center;
         }
-        .upload-icons {
-          color: var(--accent, #ff5733);
-          margin-bottom: 2px;
-          filter: drop-shadow(0 4px 12px rgba(255, 87, 51, 0.4));
-          animation: float 3s ease-in-out infinite;
-        }
-        @keyframes float {
-          0%, 100% { transform: translateY(0); }
-          50% { transform: translateY(-4px); }
-        }
-        .empty-drop-zone p {
-          margin: 0;
-          color: #e5e7eb;
-          font-size: 14px;
-          font-weight: 500;
-        }
-        .upload-buttons {
-          display: grid;
-          grid-template-columns: 1fr 1fr;
-          gap: 10px;
-          width: 100%;
-          max-width: 360px;
-          margin-top: 4px;
-        }
-        .upload-buttons button {
-          background: rgba(255,255,255,0.06);
-          border: 1px solid rgba(255,255,255,0.12);
-          color: #fff;
-          padding: 10px 14px;
-          border-radius: 12px;
-          font-size: 13.5px;
-          cursor: pointer;
-          font-weight: 600;
-          transition: all 0.2s ease;
-          display: inline-flex;
+        .empty-drop-head {
+          display: flex;
           align-items: center;
           justify-content: center;
           gap: 8px;
+        }
+        .upload-icons {
+          width: 30px;
+          height: 30px;
+          border-radius: 6px;
+          background: rgba(255, 87, 51, 0.12);
+          border: 1px solid rgba(255, 87, 51, 0.25);
+          color: var(--accent, #ff5733);
+          display: inline-flex;
+          align-items: center;
+          justify-content: center;
+          flex-shrink: 0;
+        }
+        .empty-drop-zone p {
+          margin: 0;
+          color: var(--text-main, rgba(255, 255, 255, 0.85));
+          font-size: clamp(0.75rem, 2.7vw, 0.84rem);
+          font-weight: 500;
+          line-height: 1.35;
+        }
+        .upload-buttons {
+          display: grid;
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+          gap: 8px;
+          width: 100%;
+        }
+        .upload-buttons button {
+          min-height: 38px;
+          background: rgba(255, 255, 255, 0.05);
+          border: 1px solid rgba(255, 255, 255, 0.14);
+          color: #fff;
+          padding: 7px 10px;
+          border-radius: 8px;
+          font-size: clamp(0.74rem, 2.6vw, 0.8125rem);
+          cursor: pointer;
+          font-weight: 600;
+          transition: background-color 0.16s ease, border-color 0.16s ease;
+          display: inline-flex;
+          align-items: center;
+          justify-content: center;
+          gap: 6px;
           white-space: nowrap;
         }
         .upload-buttons button:hover {
-          background: rgba(255,255,255,0.1);
-          border-color: rgba(255,255,255,0.25);
-          transform: translateY(-1px);
-        }
-        .upload-buttons button.photo-btn {
-          background: rgba(255, 255, 255, 0.05);
-          border-color: rgba(255, 255, 255, 0.14);
-          color: #f3f4f6;
-        }
-        .upload-buttons button.photo-btn:hover {
           background: rgba(255, 255, 255, 0.1);
-          border-color: rgba(255, 87, 51, 0.4);
-          color: #fff;
+          border-color: rgba(255, 255, 255, 0.25);
         }
         .upload-buttons button.video-btn {
-          background: rgba(255, 87, 51, 0.08);
-          border-color: rgba(255, 87, 51, 0.28);
+          background: rgba(255, 87, 51, 0.1);
+          border-color: rgba(255, 87, 51, 0.3);
           color: #ff9d85;
         }
         .upload-buttons button.video-btn:hover {
           background: rgba(255, 87, 51, 0.18);
-          border-color: rgba(255, 87, 51, 0.6);
+          border-color: rgba(255, 87, 51, 0.55);
           color: #fff;
         }
 
         /* ── PREVIEW GRID ── */
         .media-preview-grid {
           display: grid;
-          grid-template-columns: repeat(auto-fill, minmax(130px, 1fr));
-          gap: 14px;
-          padding: 16px;
+          grid-template-columns: repeat(auto-fill, minmax(112px, 1fr));
+          gap: 10px;
+          padding: 12px;
         }
         .preview-item {
           position: relative;
           aspect-ratio: 1;
-          border-radius: 12px;
+          border-radius: 8px;
           overflow: hidden;
           background: #000;
-          border: 1px solid rgba(255,255,255,0.1);
-          box-shadow: 0 4px 12px rgba(0,0,0,0.2);
-          transition: transform 0.2s;
-        }
-        .preview-item:hover {
-          transform: scale(1.02);
+          border: 1px solid rgba(255, 255, 255, 0.12);
         }
         .preview-item img, .preview-item video {
           width: 100%;
@@ -677,120 +669,124 @@ function CreatePostBox({ onPostCreated }) {
         }
         .video-badge {
           position: absolute;
-          bottom: 10px;
-          left: 10px;
-          background: rgba(0,0,0,0.65);
+          bottom: 8px;
+          left: 8px;
+          background: rgba(0, 0, 0, 0.78);
           color: #fff;
-          padding: 4px 10px;
-          border-radius: 8px;
-          font-size: 11px;
+          padding: 3px 8px;
+          border-radius: 6px;
+          font-size: 0.6875rem;
           font-weight: 700;
           display: flex;
           align-items: center;
           gap: 4px;
-          backdrop-filter: blur(8px);
-          border: 1px solid rgba(255,255,255,0.1);
+          border: 1px solid rgba(255, 255, 255, 0.14);
         }
         .remove-btn {
           position: absolute;
-          top: 8px;
-          right: 8px;
-          width: 26px;
-          height: 26px;
-          border-radius: 50%;
-          background: rgba(0,0,0,0.5);
+          top: 6px;
+          right: 6px;
+          width: 24px;
+          height: 24px;
+          border-radius: 6px;
+          background: rgba(0, 0, 0, 0.72);
           color: #fff;
-          border: 1px solid rgba(255,255,255,0.2);
+          border: 1px solid rgba(255, 255, 255, 0.22);
           display: flex;
           align-items: center;
           justify-content: center;
           cursor: pointer;
-          backdrop-filter: blur(8px);
-          transition: all 0.2s;
+          transition: background-color 0.16s ease, border-color 0.16s ease;
         }
         .remove-btn:hover {
           background: #ef4444;
           border-color: #f87171;
-          transform: scale(1.1);
         }
         .add-more-media-btn {
           aspect-ratio: 1;
-          border-radius: 12px;
-          border: 2px dashed rgba(255,255,255,0.1);
-          background: rgba(255,255,255,0.02);
-          color: rgba(255,255,255,0.5);
+          border-radius: 8px;
+          border: 1px dashed rgba(255, 255, 255, 0.16);
+          background: rgba(255, 255, 255, 0.03);
+          color: rgba(255, 255, 255, 0.65);
           display: flex;
           flex-direction: column;
           align-items: center;
           justify-content: center;
-          gap: 10px;
+          gap: 6px;
           cursor: pointer;
-          transition: all 0.2s;
+          transition: background-color 0.16s ease, border-color 0.16s ease, color 0.16s ease;
         }
         .add-more-media-btn:hover {
-          background: rgba(255,255,255,0.05);
+          background: rgba(255, 255, 255, 0.06);
           color: #fff;
-          border-color: rgba(255,255,255,0.3);
+          border-color: rgba(255, 255, 255, 0.3);
         }
         .add-more-media-btn span {
-          font-size: 13px;
-          font-weight: 500;
+          font-size: 0.75rem;
+          font-weight: 600;
         }
 
         /* ── FOOTER ── */
         .post-modal-footer {
-          padding: 16px 28px 20px;
-          border-top: 1px solid rgba(255,255,255,0.04);
+          padding: 12px 16px 14px;
+          border-top: 1px solid rgba(255, 255, 255, 0.08);
           display: flex;
           align-items: center;
           justify-content: space-between;
-          background: transparent;
+          gap: 10px;
         }
         .media-limits {
-          font-size: 13px;
-          color: rgba(255,255,255,0.4);
+          font-size: clamp(0.6875rem, 2.4vw, 0.75rem);
+          color: var(--text-muted, rgba(255, 255, 255, 0.56));
           display: flex;
           align-items: center;
           gap: 6px;
+          line-height: 1.35;
         }
         .media-limits::before {
-          content: 'ℹ';
+          content: 'i';
           display: inline-flex;
           align-items: center;
           justify-content: center;
-          width: 16px; height: 16px;
-          border-radius: 50%;
-          background: rgba(255,255,255,0.1);
-          font-size: 10px;
-          font-weight: bold;
-        }
-        
-        .submit-post-btn {
-          background: linear-gradient(135deg, #a855f7, #ec4899);
-          color: #fff;
-          border: none;
-          padding: 12px 28px;
-          border-radius: 100px;
-          font-size: 15px;
+          width: 15px;
+          height: 15px;
+          flex-shrink: 0;
+          border-radius: 4px;
+          background: rgba(255, 255, 255, 0.1);
+          font-size: 0.65rem;
           font-weight: 700;
-          display: flex;
+        }
+
+        .submit-post-btn {
+          background: var(--accent, #ff5733);
+          color: #fff;
+          border: 2px solid #050505;
+          padding: 0 20px;
+          min-height: 40px;
+          border-radius: 8px;
+          font-size: clamp(0.8125rem, 2.8vw, 0.875rem);
+          font-weight: 700;
+          display: inline-flex;
           align-items: center;
-          gap: 10px;
+          justify-content: center;
+          gap: 8px;
           cursor: pointer;
-          transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
-          box-shadow: 0 4px 15px rgba(168, 85, 247, 0.3);
+          box-shadow: 3px 3px 0 #050505;
+          transition: transform 0.16s var(--ease-out, ease), box-shadow 0.16s var(--ease-out, ease), filter 0.16s var(--ease-out, ease);
         }
         .submit-post-btn:hover:not(.disabled) {
-          box-shadow: 0 8px 25px rgba(168, 85, 247, 0.5);
-          transform: translateY(-2px);
-          filter: brightness(1.1);
+          transform: translate(-1px, -1px);
+          box-shadow: 4px 4px 0 #050505;
+          filter: brightness(1.06);
         }
         .submit-post-btn:active:not(.disabled) {
-          transform: translateY(1px);
+          transform: translate(1px, 1px);
+          box-shadow: 2px 2px 0 #050505;
         }
         .submit-post-btn.disabled {
-          background: rgba(255,255,255,0.05);
-          color: rgba(255,255,255,0.3);
+          background: rgba(255, 255, 255, 0.06);
+          color: rgba(255, 255, 255, 0.52);
+          border: 1px solid rgba(255, 255, 255, 0.14);
           box-shadow: none;
           cursor: not-allowed;
         }
@@ -799,13 +795,12 @@ function CreatePostBox({ onPostCreated }) {
         .fullscreen-modal {
           position: fixed;
           inset: 0;
-          background: rgba(0,0,0,0.95);
+          background: rgba(0, 0, 0, 0.94);
           display: flex;
           align-items: center;
           justify-content: center;
           z-index: 10000;
-          padding: 40px;
-          backdrop-filter: blur(10px);
+          padding: 20px;
         }
         .modal-content {
           position: relative;
@@ -820,76 +815,103 @@ function CreatePostBox({ onPostCreated }) {
         }
         .modal-close-btn {
           position: absolute;
-          top: -15px;
-          right: -15px;
-          background: var(--accent);
+          top: -12px;
+          right: -12px;
+          background: var(--accent, #ff5733);
           color: white;
-          border: none;
-          width: 36px;
-          height: 36px;
-          border-radius: 50%;
+          border: 2px solid #050505;
+          width: 34px;
+          height: 34px;
+          border-radius: 8px;
           cursor: pointer;
           display: flex;
           align-items: center;
           justify-content: center;
-          box-shadow: 0 4px 12px rgba(0,0,0,0.5);
-          transition: transform 0.2s;
-        }
-        .modal-close-btn:hover {
-          transform: scale(1.1);
         }
 
-        /* ── RESPONSIVE (Mobile <= 480px) ── */
+        /* ── RESPONSIVE (300px+) ── */
+        @media (pointer: coarse) {
+          .action-circle-btn {
+            width: 40px;
+            height: 40px;
+          }
+          .upload-buttons button {
+            min-height: 42px;
+          }
+        }
+
         @media (max-width: 480px) {
+          .trigger-content {
+            gap: 8px;
+            padding: 8px !important;
+          }
           .post-modal-overlay {
             padding: 0;
             align-items: flex-end;
           }
           .post-modal-content {
-            border-radius: 20px 20px 0 0 !important;
-            max-height: 92svh;
-            max-height: 92vh;
+            width: 100%;
+            max-width: 100%;
+            border-left: none;
+            border-right: none;
+            border-bottom: none;
+            border-radius: 14px 14px 0 0;
+            max-height: 90dvh;
+            padding-bottom: env(safe-area-inset-bottom, 0px);
           }
           .post-modal-header {
-            padding: 14px 18px;
+            padding: 12px 14px;
           }
           .post-modal-body {
-            padding: 14px 18px;
-            gap: 14px;
-          }
-          .empty-drop-zone {
-            padding: 16px 16px;
+            padding: 12px 14px;
             gap: 10px;
           }
-          .empty-drop-zone p {
-            font-size: 14px;
-          }
-          .upload-buttons {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
+          .empty-drop-zone {
+            padding: 10px;
             gap: 8px;
-            width: 100%;
-          }
-          .upload-buttons button {
-            width: 100%;
-            justify-content: center;
-            padding: 10px 8px;
-            font-size: 13px;
           }
           .post-modal-footer {
-            padding: 16px 20px;
+            padding: 10px 14px 12px;
             flex-direction: column;
-            gap: 16px;
+            gap: 8px;
             align-items: stretch;
             text-align: center;
           }
           .submit-post-btn {
             width: 100%;
-            justify-content: center;
-            white-space: nowrap; /* Prevent vertical stacking of text */
+            min-height: 42px;
           }
           .media-limits {
             justify-content: center;
+          }
+        }
+
+        @media (max-width: 359px) {
+          .trigger-content {
+            gap: 6px;
+            padding: 6px 8px !important;
+          }
+          .profile-pic-wrapper {
+            width: 32px;
+            height: 32px;
+          }
+          .action-circle-btn {
+            width: 34px;
+            height: 34px;
+          }
+          .post-modal-header,
+          .post-modal-body {
+            padding-inline: 12px;
+          }
+          .post-modal-footer {
+            padding: 10px 12px 12px;
+          }
+          .upload-buttons {
+            gap: 6px;
+          }
+          .upload-buttons button {
+            padding: 6px 6px;
+            gap: 4px;
           }
         }
       `}</style>

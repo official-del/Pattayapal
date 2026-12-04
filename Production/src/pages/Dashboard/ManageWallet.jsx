@@ -15,6 +15,7 @@ import {
   FiSend,
   FiShield,
   FiUploadCloud,
+  FiX,
   FiZap,
 } from 'react-icons/fi';
 import { CoinIcon, CoinBadge, CoinTag } from '../../components/CoinIcon';
@@ -254,28 +255,36 @@ function ManageWallet() {
     >
       <header className="wallet-hero">
         <div className="wallet-hero-copy">
-          <div className="wallet-kicker"><FiZap size={16} /><span>Wallet System</span></div>
+          <div className="wallet-kicker"><FiZap size={13} /><span>Wallet System</span></div>
           <h1>My Coin Vault</h1>
-          <p>Manage coins, refill gas, upload payment receipts, and track every wallet movement from one command surface.</p>
+          <p>Manage coins, refill gas, upload receipts, and track wallet history.</p>
         </div>
         <button type="button" className="wallet-history-btn" onClick={() => setShowHistory(true)} aria-label="Open transaction history">
-          <FiList size={20} />
+          <FiList size={16} />
           <span>History</span>
         </button>
       </header>
 
       <section className="wallet-balance-grid" aria-label="Wallet balances">
-        <motion.article whileHover={{ y: -2 }} className="wallet-stat-card is-coin">
-          <div className="wallet-stat-icon"><CoinIcon size={34} /></div>
-          <div>
+        <article className="wallet-stat-card is-coin">
+          <div className="wallet-stat-icon"><CoinIcon size={20} /></div>
+          <div className="wallet-stat-copy">
             <span>Available coins</span>
             <strong>{Number(balance).toLocaleString('th-TH')}</strong>
           </div>
-        </motion.article>
+        </article>
 
-        <motion.article whileHover={{ y: -2 }} className={`wallet-stat-card is-gas ${gasBalance <= 20 ? 'is-critical' : ''}`}>
+        <article className="wallet-stat-card is-withdraw" onClick={() => setActiveTab('withdraw')}>
+          <div className="wallet-stat-icon"><FiShield size={18} /></div>
+          <div className="wallet-stat-copy">
+            <span>Total earned</span>
+            <strong>{Number(totalEarned).toLocaleString('th-TH')}</strong>
+          </div>
+        </article>
+
+        <article className={`wallet-stat-card is-gas ${gasBalance <= 20 ? 'is-critical' : ''}`}>
           <div className="wallet-stat-icon"><GasIcon gas={gasBalance} size="100%" /></div>
-          <div>
+          <div className="wallet-stat-copy">
             <span>{gasBalance <= 20 ? 'Critical energy' : 'Gas energy'}</span>
             <strong>{gasBalance}<small>%</small></strong>
           </div>
@@ -286,25 +295,17 @@ function ManageWallet() {
               onClick={(e) => { e.stopPropagation(); handleRefillGas(null, 100); }}
               disabled={gasLoading || balance < 1000}
             >
-              <FiZap size={14} /> Refill
+              <FiZap size={12} /> Refill
             </button>
           )}
-        </motion.article>
-
-        <motion.article whileHover={{ y: -2 }} className="wallet-stat-card is-withdraw" onClick={() => setActiveTab('withdraw')}>
-          <div className="wallet-stat-icon"><FiShield size={24} /></div>
-          <div>
-            <span>Total earned</span>
-            <strong>{Number(totalEarned).toLocaleString('th-TH')}</strong>
-          </div>
-        </motion.article>
+        </article>
       </section>
 
       <nav className="wallet-tabs" aria-label="Wallet actions">
         {[
-          { id: 'topup', label: 'Recharge', icon: <FiPlusCircle /> },
-          { id: 'withdraw', label: 'Cash out', icon: <FiCreditCard /> },
-          { id: 'gas', label: 'Refill gas', icon: <FiZap /> },
+          { id: 'topup', label: 'Recharge', icon: <FiPlusCircle size={14} /> },
+          { id: 'withdraw', label: 'Cash out', icon: <FiCreditCard size={14} /> },
+          { id: 'gas', label: 'Refill gas', icon: <FiZap size={14} /> },
         ].map((tab) => (
           <button
             key={tab.id}
@@ -320,13 +321,13 @@ function ManageWallet() {
 
       <AnimatePresence mode="wait">
         {activeTab === 'topup' && (
-          <motion.section key="topup" className="wallet-panel wallet-topup-panel" initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -12 }}>
+          <motion.section key="topup" className="wallet-panel wallet-topup-panel" initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -10 }} transition={{ duration: 0.18 }}>
             <div className="wallet-form-column">
               <div className="wallet-panel-heading">
-                <div className="wallet-section-icon"><FiPlusCircle size={22} /></div>
+                <div className="wallet-section-icon"><FiPlusCircle size={18} /></div>
                 <div>
                   <h2>Recharge by receipt</h2>
-                  <p>Transfer THB, upload the payment receipt, and wait for admin verification.</p>
+                  <p>Transfer THB, upload the receipt, and wait for admin verification.</p>
                 </div>
               </div>
 
@@ -348,23 +349,23 @@ function ManageWallet() {
                 <input type="file" accept="image/*" hidden onChange={(e) => setSlipFile(e.target.files[0])} />
                 {slipFile ? (
                   <>
-                    <FiCheckCircle size={34} />
+                    <FiCheckCircle size={24} />
                     <strong>{slipFile.name}</strong>
-                    <span>Receipt attached. Click to replace it.</span>
+                    <span>Receipt attached. Click to replace.</span>
                   </>
                 ) : (
                   <>
-                    <FiUploadCloud size={34} />
+                    <FiUploadCloud size={24} />
                     <strong>Upload payment receipt</strong>
-                    <span>JPG or PNG image files are supported.</span>
+                    <span>JPG or PNG image files supported.</span>
                   </>
                 )}
               </label>
 
-              {errorMsg && <div className="wallet-alert is-error"><FiInfo size={18} /> {errorMsg}</div>}
+              {errorMsg && <div className="wallet-alert is-error"><FiInfo size={16} /> {errorMsg}</div>}
 
               <button type="button" className="wallet-primary-btn" onClick={handleTopup} disabled={loading || !amount || !slipFile}>
-                {loading ? 'Processing...' : <><FiSend /> Submit receipt</>}
+                {loading ? 'Processing...' : <><FiSend size={14} /> Submit receipt</>}
               </button>
             </div>
 
@@ -377,7 +378,7 @@ function ManageWallet() {
                 <div className="wallet-account-number">
                   <strong>159-1-37596-9</strong>
                   <button type="button" onClick={() => navigator.clipboard.writeText('1591375969')} aria-label="Copy bank account number">
-                    <FiCopy size={16} />
+                    <FiCopy size={14} />
                   </button>
                 </div>
                 <span className="wallet-bank-label">Account name</span>
@@ -403,20 +404,20 @@ function ManageWallet() {
         )}
 
         {activeTab === 'withdraw' && (
-          <motion.section key="withdraw" className="wallet-panel wallet-withdraw-panel" initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -12 }}>
+          <motion.section key="withdraw" className="wallet-panel wallet-withdraw-panel" initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -10 }} transition={{ duration: 0.18 }}>
             <div className="wallet-form-column">
               <div className="wallet-panel-heading">
-                <div className="wallet-section-icon"><FiCreditCard size={22} /></div>
+                <div className="wallet-section-icon"><FiCreditCard size={18} /></div>
                 <div>
                   <h2>Cash out coins</h2>
-                  <p>Submit your target bank account and the amount of coins you want to withdraw.</p>
+                  <p>Submit your bank account and the coins to withdraw.</p>
                 </div>
               </div>
 
               <label className="wallet-field">
                 <span>Withdraw coins</span>
                 <div className="wallet-input-wrap">
-                  <CoinIcon size={26} />
+                  <CoinIcon size={20} />
                   <input type="number" min="1" max={balance} value={wAmount} onChange={(e) => setWAmount(e.target.value)} placeholder="0" />
                 </div>
               </label>
@@ -430,7 +431,7 @@ function ManageWallet() {
                 </button>
                 <AnimatePresence>
                   {showBankDropdown && (
-                    <motion.div className="wallet-bank-menu" initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: 8 }}>
+                    <motion.div className="wallet-bank-menu" initial={{ opacity: 0, y: 6 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: 6 }}>
                       {THAI_BANKS.map((bank) => (
                         <button key={bank.id} type="button" onClick={() => { setBankName(bank.name); setShowBankDropdown(false); }}>
                           <i style={{ background: bank.color }} />
@@ -461,7 +462,7 @@ function ManageWallet() {
               </button>
 
               <div className="wallet-settlement">
-                <span><FiShield size={15} /> Settlement protocol</span>
+                <span><FiShield size={13} /> Settlement protocol</span>
                 <div>
                   {['Request', 'Verify', 'Settle'].map((step) => <p key={step}>{step}</p>)}
                 </div>
@@ -472,14 +473,14 @@ function ManageWallet() {
         )}
 
         {activeTab === 'gas' && (
-          <motion.section key="gas" className="wallet-panel wallet-gas-panel" initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -12 }}>
+          <motion.section key="gas" className="wallet-panel wallet-gas-panel" initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -10 }} transition={{ duration: 0.18 }}>
             <div className="wallet-gas-visual"><GasIcon gas={selectedGasPercent} size="100%" /></div>
             <div className="wallet-gas-copy">
               <div className="wallet-panel-heading">
-                <div className="wallet-section-icon is-green"><FiZap size={22} /></div>
+                <div className="wallet-section-icon is-green"><FiZap size={18} /></div>
                 <div>
                   <h2>Refill creator gas</h2>
-                  <p>Spend coins to refill your action energy. Pick a refill level and confirm the transaction.</p>
+                  <p>Spend coins to refill your action energy.</p>
                 </div>
               </div>
               <div className="wallet-gas-options">
@@ -500,14 +501,14 @@ function ManageWallet() {
 
       {pendingTopups.length > 0 && (
         <section className="wallet-pending">
-          <div className="wallet-kicker"><FiActivity size={15} /><span>Pending verification</span></div>
+          <div className="wallet-kicker"><FiActivity size={13} /><span>Pending verification</span></div>
           <div className="wallet-pending-list">
             {pendingTopups.map((t) => (
               <div key={t._id} className="wallet-pending-row">
-                <CoinIcon size={24} />
+                <CoinIcon size={20} />
                 <div>
                   <strong>Recharge: {(t.amount * 10).toLocaleString()} Coins</strong>
-                  <span>Receipt received, admin verification in progress. ฿{t.amount}</span>
+                  <span>Receipt received, verification in progress. ฿{t.amount}</span>
                 </div>
                 <em>In review</em>
               </div>
@@ -520,19 +521,19 @@ function ManageWallet() {
         {showHistory && (
           <>
             <motion.div className="wallet-drawer-backdrop" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} onClick={() => setShowHistory(false)} />
-            <motion.aside className="wallet-history-drawer" initial={{ x: '100%' }} animate={{ x: 0 }} exit={{ x: '100%' }} transition={{ duration: 0.24, ease: [0.22, 1, 0.36, 1] }}>
+            <motion.aside className="wallet-history-drawer" initial={{ x: '100%' }} animate={{ x: 0 }} exit={{ x: '100%' }} transition={{ duration: 0.22, ease: [0.22, 1, 0.36, 1] }}>
               <div className="wallet-drawer-header">
                 <div>
                   <span className="wallet-kicker">Ledger</span>
                   <h2>Transaction history</h2>
                 </div>
-                <button type="button" onClick={() => setShowHistory(false)}><FiPlusCircle size={22} /></button>
+                <button type="button" onClick={() => setShowHistory(false)} aria-label="Close transaction history"><FiX size={18} /></button>
               </div>
               <div className="wallet-history-list">
                 {transactions.length === 0 ? (
                   <div className="wallet-empty-history">No wallet transactions yet.</div>
                 ) : transactions.map((tx, idx) => (
-                  <motion.div key={tx._id} className="wallet-history-row" initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: idx * 0.025 }}>
+                  <motion.div key={tx._id} className="wallet-history-row" initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: Math.min(idx * 0.02, 0.15) }}>
                     <div className="wallet-history-dot" />
                     <div>
                       <strong>{TX_LABELS[tx.type] || tx.type}</strong>
@@ -553,8 +554,8 @@ function ManageWallet() {
       <AnimatePresence>
         {anomaly && (
           <div className="wallet-modal-layer">
-            <motion.div className="wallet-modal is-danger" initial={{ scale: 0.92, opacity: 0 }} animate={{ scale: 1, opacity: 1 }} exit={{ scale: 0.92, opacity: 0 }}>
-              <FiInfo size={42} />
+            <motion.div className="wallet-modal is-danger" initial={{ scale: 0.94, opacity: 0 }} animate={{ scale: 1, opacity: 1 }} exit={{ scale: 0.94, opacity: 0 }}>
+              <FiInfo size={32} />
               <h2>System anomaly detected</h2>
               <p>{anomaly.message}</p>
               <button type="button" onClick={() => setAnomaly(null)}>Acknowledge</button>
@@ -566,8 +567,8 @@ function ManageWallet() {
       <AnimatePresence>
         {showSuccess && (
           <div className="wallet-modal-layer">
-            <motion.div className="wallet-modal is-success" initial={{ scale: 0.92, opacity: 0 }} animate={{ scale: 1, opacity: 1 }} exit={{ scale: 0.92, opacity: 0 }}>
-              <FiCheckCircle size={48} />
+            <motion.div className="wallet-modal is-success" initial={{ scale: 0.94, opacity: 0 }} animate={{ scale: 1, opacity: 1 }} exit={{ scale: 0.94, opacity: 0 }}>
+              <FiCheckCircle size={34} />
               <h2>Transaction submitted</h2>
               <p>Your wallet action has been recorded successfully.</p>
               <button type="button" onClick={() => setShowSuccess(null)}>Done</button>

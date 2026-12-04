@@ -42,12 +42,12 @@ function MediaItem({ work, navigate }) {
       )}
 
       <div className="mw-type-tag">
-        {isActuallyVideo ? <FiVideo size={13} /> : <FiImage size={13} />}
-        {mediaType}
+        {isActuallyVideo ? <FiVideo size={11} /> : <FiImage size={11} />}
+        <span>{mediaType}</span>
       </div>
 
       <button type="button" onClick={() => navigate(`/works/${work._id}`)} className="mw-preview-btn" aria-label={`Preview ${work.title || 'work'}`}>
-        <FiEye size={17} />
+        <FiEye size={14} />
       </button>
     </div>
   );
@@ -88,25 +88,25 @@ function ManageWorks() {
   };
 
   if (loading) {
-    return <PremiumLoader text="Syncing Portfolio..." subtext="Preparing your creator gallery." />;
+    return <PremiumLoader fullScreen={false} text="Syncing Portfolio..." subtext="Preparing your creator gallery." />;
   }
 
   const publishedCount = works.filter((work) => work.status === 'published').length;
   const draftCount = works.length - publishedCount;
   const videoCount = works.filter((work) => workIsVideo(work)).length;
-  const containerVariants = { hidden: { opacity: 0 }, show: { opacity: 1, transition: { staggerChildren: 0.045 } } };
-  const itemVariants = { hidden: { y: 14, opacity: 0 }, show: { y: 0, opacity: 1 } };
+  const containerVariants = { hidden: { opacity: 0 }, show: { opacity: 1, transition: { staggerChildren: 0.03 } } };
+  const itemVariants = { hidden: { y: 10, opacity: 0 }, show: { y: 0, opacity: 1, transition: { duration: 0.2, ease: [0.22, 1, 0.36, 1] } } };
 
   return (
     <motion.main variants={containerVariants} initial="hidden" animate="show" className="manage-works-container">
       <header className="mw-header">
         <div className="mw-title-group">
-          <div className="mw-kicker"><FiLayers size={16} /><span>Portfolio Console</span></div>
+          <div className="mw-kicker"><FiLayers size={13} /><span>Portfolio Console</span></div>
           <h1>Manage Portfolio</h1>
-          <p>Organize your published works, drafts, and media previews from one compact creator workspace.</p>
+          <p>Organize published works, drafts, and media previews in one compact workspace.</p>
         </div>
         <Link to="/upload-work" className="mw-add-btn">
-          <FiPlus size={17} /> Add Work
+          <FiPlus size={15} /> Add Work
         </Link>
       </header>
 
@@ -119,7 +119,7 @@ function ManageWorks() {
 
       <section className="mw-toolbar">
         <div>
-          <div className="mw-kicker"><FiGrid size={15} /><span>Gallery Grid</span></div>
+          <div className="mw-kicker"><FiGrid size={13} /><span>Gallery Grid</span></div>
           <h2>Your creator works</h2>
         </div>
         <span>{works.length} items</span>
@@ -128,11 +128,11 @@ function ManageWorks() {
       <motion.section variants={containerVariants} className="mw-grid">
         {works.length === 0 ? (
           <motion.div variants={itemVariants} className="mw-empty-state">
-            <div className="mw-empty-icon"><FiVideo size={30} /></div>
+            <div className="mw-empty-icon"><FiVideo size={22} /></div>
             <h2>No portfolio items yet</h2>
-            <p>Add your first work so clients can inspect your style, media quality, and creator profile.</p>
+            <p>Add your first work so clients can inspect your style, media quality, and profile.</p>
             <Link to="/upload-work" className="mw-empty-action">
-              Add first work <FiArrowRight size={16} />
+              Add first work <FiArrowRight size={14} />
             </Link>
           </motion.div>
         ) : (
@@ -155,10 +155,10 @@ function ManageWorks() {
 
                 <div className="action-row">
                   <button type="button" onClick={() => navigate(`/edit-work/${work._id}`)} className="edit-btn">
-                    <FiEdit2 size={15} /> Edit Work
+                    <FiEdit2 size={13} /> Edit
                   </button>
                   <button type="button" onClick={() => handleDelete(work._id)} className="delete-btn" aria-label={`Delete ${work.title || 'work'}`}>
-                    <FiTrash2 size={16} />
+                    <FiTrash2 size={14} />
                   </button>
                 </div>
               </div>

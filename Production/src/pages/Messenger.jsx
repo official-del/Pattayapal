@@ -1084,7 +1084,7 @@ function Messenger() {
 
 
   if (loading) return (
-    <PremiumLoader text="Connecting Com-Link..." subtext="กำลังโหลดข้อความ..." />
+    <PremiumLoader text="Connecting Com-Link..." subtext="Loading messages..." />
   );
 
   if (fetchError) return (
@@ -1143,8 +1143,8 @@ function Messenger() {
        {/* 🧩 PANEL 2: Inbox Feed (Middle) */}
        <div className="inbox-panel">
           <div className="inbox-header">
-             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '20px' }}>
-                <h2 style={{ fontSize: '1.5rem', fontWeight: '800' }}>{activeTab === 'group' ? 'Groups' : 'Chats'}</h2>
+             <div className="inbox-title-row">
+                <h2>{activeTab === 'group' ? 'Groups' : 'Chats'}</h2>
                 <button
                   type="button"
                   className="new-chat-btn"
@@ -1525,9 +1525,9 @@ function Messenger() {
              </>
           ) : (
              <div className="welcome-chat">
-                <FiZap size={60} color="rgba(255,255,255,0.05)" />
-                <h3>SELECT A FREELANCE CHANNEL</h3>
-                <p>Establishing secure point-to-point connection...</p>
+                <FiZap size={32} />
+                <h3>Select a channel</h3>
+                <p>Choose a conversation on the left to start messaging.</p>
              </div>
           )}
        </div>
@@ -1706,17 +1706,17 @@ function Messenger() {
                animate={{ opacity: 1 }} 
                exit={{ opacity: 0 }}
              >
-                <div className="call-card glass" style={{ width: '500px', padding: '30px', maxWidth: '95vw' }}>
-                   <div style={{ display: 'flex', justifyContent: 'space-between', width: '100%', marginBottom: '15px' }}>
-                      <h3 style={{ margin: 0, fontSize: '1.2rem', fontWeight: '800' }}>📍 แชร์ตำแหน่งที่ตั้ง</h3>
-                      <button onClick={() => setShowLocationPicker(false)} className="lightbox-close" style={{ position: 'static', width: '35px', height: '35px' }}><FiX /></button>
+                <div className="call-card location-picker-card">
+                   <div className="location-picker-header">
+                      <h3><FiMapPin size={16} /> แชร์ตำแหน่งที่ตั้ง</h3>
+                      <button type="button" onClick={() => setShowLocationPicker(false)} className="lightbox-close location-close-btn" aria-label="Close location picker"><FiX size={16} /></button>
                    </div>
                    
-                   <p style={{ fontSize: '0.8rem', opacity: 0.6, marginBottom: '15px', textAlign: 'left', width: '100%' }}>
-                      เลือกตำแหน่งที่คุณต้องการแชร์บนแผนที่ (รองรับเฉพาะในประเทศไทยเท่านั้น)
+                   <p className="location-picker-hint">
+                      เลือกตำแหน่งที่ต้องการแชร์บนแผนที่ (รองรับเฉพาะในประเทศไทย)
                    </p>
 
-                   <div className="location-search-box" style={{ width: '100%', marginBottom: '15px', position: 'relative' }}>
+                   <div className="location-search-box">
                       <input 
                         type="text" 
                         placeholder="ค้นหาชื่อสถานที่..." 
@@ -1724,21 +1724,21 @@ function Messenger() {
                         onChange={(e) => setLocationSearchQuery(e.target.value)}
                         onKeyDown={(e) => e.key === 'Enter' && handleLocationSearch()}
                       />
-                      <button onClick={handleLocationSearch} disabled={isSearchingLocation}>
-                        {isSearchingLocation ? <motion.div animate={{ rotate: 360 }} transition={{ repeat: Infinity, duration: 1 }}><FiZap size={14} /></motion.div> : <FiSearch />}
+                      <button type="button" onClick={handleLocationSearch} disabled={isSearchingLocation} aria-label="Search location">
+                        {isSearchingLocation ? <motion.div animate={{ rotate: 360 }} transition={{ repeat: Infinity, duration: 1 }}><FiZap size={14} /></motion.div> : <FiSearch size={14} />}
                       </button>
                    </div>
 
                    <div 
                      id="map-picker-container" 
                      ref={mapContainerRef} 
-                     style={{ width: '100%', height: '300px', borderRadius: '15px', overflow: 'hidden', border: '1px solid rgba(255,255,255,0.1)' }} 
+                     className="location-picker-map"
                    />
 
-                   <div className="location-picker-actions" style={{ marginTop: '20px', width: '100%' }}>
+                   <div className="location-picker-actions">
                       <button 
+                        type="button"
                         className="btn-premium" 
-                        style={{ width: '100%', padding: '15px', fontSize: '1rem' }}
                         disabled={!pickedLocation || !isInsideThailand(pickedLocation.lat, pickedLocation.lng)}
                         onClick={() => {
                           if (!isInsideThailand(pickedLocation.lat, pickedLocation.lng)) {
@@ -1766,8 +1766,9 @@ function Messenger() {
                       </button>
                       
                       <button 
+                        type="button"
+                        className="location-current-btn"
                         onClick={handleGetLocation}
-                        style={{ width: '100%', marginTop: '10px', background: 'rgba(255,255,255,0.05)', color: '#fff', border: 'none', padding: '10px', borderRadius: '12px', fontSize: '0.85rem', cursor: 'pointer' }}
                       >
                         ดึงตำแหน่งปัจจุบัน
                       </button>

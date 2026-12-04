@@ -468,7 +468,7 @@ function UserProfile() {
    };
 
    if (loading) return (
-      <PremiumLoader text="Syncing Identity..." subtext="กำลังโหลดข้อมูลโปรไฟล์..." />
+      <PremiumLoader text="Syncing Identity..." subtext="Loading creator profile..." />
    );
 
    if (!profile) return (

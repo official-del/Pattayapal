@@ -87,9 +87,7 @@ const RoleRankings = () => {
               <span>Role Leaderboards</span>
             </div>
             <h1>Rankings by profession</h1>
-            <p>
-              Compare creators by role and see who is standing out by views or coin earnings.
-            </p>
+            <p>Compare creators by role based on views or coin earnings.</p>
           </MotionDiv>
 
           <div className="role-tabs" role="tablist" aria-label="Role ranking category">
@@ -106,7 +104,7 @@ const RoleRankings = () => {
               className={category === 'earnings' ? 'is-active' : ''}
               onClick={() => setCategory('earnings')}
             >
-              <CoinIcon size={16} />
+              <CoinIcon size={14} />
               <span>Coins</span>
             </button>
           </div>
@@ -114,7 +112,7 @@ const RoleRankings = () => {
 
         <AnimatePresence mode="wait">
           {loading ? (
-            <PremiumLoader key="loader" fullScreen={false} text="Loading Role Rankings..." subtext="กำลังจัดอันดับตามสายงาน..." />
+            <PremiumLoader key="loader" fullScreen={false} text="Loading Role Rankings..." subtext="Sorting role rankings..." />
           ) : (
             <MotionDiv
               key={category}
@@ -148,15 +146,14 @@ const RoleRankings = () => {
                         roleUsers.map((user, idx) => (
                           <Link key={user._id} to={`/profile/${user._id}`} className={`role-rank-row ${idx === 0 ? 'is-top' : ''}`}>
                             <div className="role-rank-number">#{idx + 1}</div>
-                            <ProfileFrame rank={user.rank} points={user.points || 0} size="48px" showBadge={false} showXpRing={false}>
+                            <ProfileFrame rank={user.rank} points={user.points || 0} size="36px" showBadge={false} showXpRing={false}>
                               <RoleAvatar user={user} profileUpdateTag={user._id === (currentUser?._id || currentUser?.id) ? profileUpdateTag : ''} />
                             </ProfileFrame>
                             <div className="role-user-copy">
                               <strong>{user.name}</strong>
-                              <span>
+                              <div className="role-user-meta">
                                 <RankBadge rank={user.rank} size="xs" />
-                                {user.rank || 'Bronze'}
-                              </span>
+                              </div>
                             </div>
                             <div className="role-score">
                               <strong><Score user={user} category={category} /></strong>

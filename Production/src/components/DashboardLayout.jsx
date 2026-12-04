@@ -42,7 +42,7 @@ function DashboardLayout() {
             onClick={() => setIsSidebarOpen(false)}
             style={{
               position: 'fixed', inset: 0, background: 'rgba(0,0,0,0.8)',
-              backdropFilter: 'blur(5px)', zIndex: 999
+              backdropFilter: 'blur(5px)', zIndex: 9150
             }}
           />
         )}
@@ -64,7 +64,7 @@ function DashboardLayout() {
 
         {/* ⚡ Content Stage */}
         <div className="dashboard-content-stage" style={{ flex: 1 }}>
-          <div className="dashboard-content-inner" style={{ maxWidth: '1440px', margin: '0 auto' }}>
+          <div className="dashboard-content-inner" style={{ maxWidth: '1180px', margin: '0 auto' }}>
             <button
               type="button"
               className="dashboard-mobile-menu-btn"
@@ -76,11 +76,11 @@ function DashboardLayout() {
             </button>
 
             {/* 💎 Minimalist Section Indicator */}
-            <div className="dashboard-crumb" style={{ marginBottom: '40px', display: 'flex', alignItems: 'center', gap: '12px' }}>
-               <div style={{ width: '4px', height: '20px', background: 'var(--accent)', borderRadius: '2px', boxShadow: '0 0 10px var(--accent-glow)' }} />
-               <span style={{ color: '#333', fontSize: '0.75rem', fontWeight: '700', letterSpacing: '3px', textTransform: 'uppercase' }}>
-                 Workspace <FiChevronRight size={10} style={{ margin: '0 5px' }} /> 
-                 <span style={{ color: 'var(--accent)' }}>{getPageTitle()}</span>
+            <div className="dashboard-crumb">
+               <div className="dashboard-crumb-bar" />
+               <span className="dashboard-crumb-text">
+                 Workspace <FiChevronRight size={11} /> 
+                 <span className="dashboard-crumb-active">{getPageTitle()}</span>
                </span>
             </div>
 
@@ -88,10 +88,10 @@ function DashboardLayout() {
               <motion.div
                 className="dashboard-route-motion"
                 key={location.pathname}
-                initial={{ opacity: 0, y: 15 }}
+                initial={{ opacity: 0, y: 8 }}
                 animate={{ opacity: 1, y: 0 }}
-                exit={{ opacity: 0, y: -15 }}
-                transition={{ duration: 0.3, ease: 'easeOut' }}
+                exit={{ opacity: 0, y: -8 }}
+                transition={{ duration: 0.2, ease: 'easeOut' }}
               >
                 <Outlet />
               </motion.div>
@@ -108,7 +108,7 @@ function DashboardLayout() {
         }
 
         .dashboard-main-area {
-          margin-left: 320px;
+          margin-left: 236px;
           min-width: 0;
           width: 100%;
         }
@@ -116,7 +116,7 @@ function DashboardLayout() {
         .dashboard-content-stage {
           width: 100%;
           min-width: 0;
-          padding: 84px 40px 40px;
+          padding: 20px 24px 32px;
         }
 
         .dashboard-content-inner,
@@ -125,74 +125,86 @@ function DashboardLayout() {
           min-width: 0;
         }
 
+        .dashboard-crumb {
+          min-height: 38px;
+          margin-bottom: 14px;
+          display: flex;
+          align-items: center;
+          gap: 10px;
+        }
+
+        .dashboard-crumb-bar {
+          width: 3px;
+          height: 16px;
+          background: var(--accent);
+          border-radius: 2px;
+          flex-shrink: 0;
+        }
+
+        .dashboard-crumb-text {
+          display: inline-flex;
+          align-items: center;
+          gap: 4px;
+          flex-wrap: wrap;
+          color: var(--text-muted, rgba(255, 255, 255, 0.58));
+          font-size: clamp(0.6875rem, 2.2vw, 0.75rem);
+          font-weight: 700;
+          letter-spacing: 0.06em;
+          text-transform: uppercase;
+        }
+
+        .dashboard-crumb-active {
+          color: var(--accent);
+        }
+
         .dashboard-mobile-menu-btn {
           display: none;
           align-items: center;
           justify-content: center;
           gap: 8px;
-          min-height: 44px;
-          margin: 0 0 18px;
-          padding: 0 14px;
+          min-height: 40px;
+          margin: 0 0 12px;
+          padding: 0 12px;
           border: 1px solid rgba(255, 87, 51, 0.42);
           border-radius: var(--pixel-radius, 8px);
           background: rgba(255, 87, 51, 0.12);
           color: #fff;
-          box-shadow: 3px 3px 0 rgba(0, 0, 0, 0.72);
           font-family: var(--font-main);
-          font-size: var(--text-sm, 0.875rem);
-          font-weight: 900;
+          font-size: clamp(0.75rem, 2.6vw, 0.84rem);
+          font-weight: 700;
           cursor: pointer;
         }
 
         .dashboard-mobile-menu-btn svg {
-          width: 18px;
-          height: 18px;
+          width: 16px;
+          height: 16px;
           color: var(--accent);
-        }
-        
-        @keyframes headerGlow {
-          from { background: rgba(0,0,0,0.7); }
-          to { background: rgba(0,0,0,0.85); shadow: 0 10px 30px rgba(0,0,0,0.5); }
         }
 
         @media (max-width: 1200px) {
-          .dashboard-main-area { margin-left: 280px; }
+          .dashboard-main-area { margin-left: 236px; }
         }
 
         @media (max-width: 1024px) {
           .dashboard-main-area { margin-left: 0 !important; }
           .dashboard-content-stage {
-            padding: 18px 20px calc(34px + env(safe-area-inset-bottom, 0px)) !important;
+            padding: 14px 16px calc(28px + env(safe-area-inset-bottom, 0px)) !important;
           }
           .dashboard-mobile-menu-btn { display: inline-flex; }
-          header { padding: 15px 20px !important; }
         }
 
         @media (max-width: 640px) {
           .dashboard-crumb {
-            margin-bottom: 22px !important;
-            align-items: flex-start !important;
-          }
-
-          .dashboard-crumb span {
-            max-width: 100%;
-            letter-spacing: 1.4px !important;
-            line-height: 1.45;
-            overflow-wrap: anywhere;
+            min-height: auto;
+            margin-bottom: 12px !important;
           }
         }
 
         @media (max-width: 420px) {
-          .dashboard-content-stage { padding: 14px 10px 28px !important; }
+          .dashboard-content-stage { padding: 12px 10px 24px !important; }
           .dashboard-mobile-menu-btn {
             width: 100%;
-            margin-bottom: 14px;
-          }
-        }
-
-        @media (max-width: 420px) and (max-height: 700px) {
-          .dashboard-content-stage {
-            padding-top: 10px !important;
+            margin-bottom: 10px;
           }
         }
       `}</style>

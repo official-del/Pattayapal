@@ -189,16 +189,16 @@ function Discovery() {
       <main className="discovery-page">
         <section className="discovery-hero">
         <div className="discovery-hero-copy">
-          <div className="discovery-kicker"><FiZap size={16} /><span>Talent Discovery</span></div>
+          <div className="discovery-kicker"><FiZap size={13} /><span>Talent Discovery</span></div>
           <h1>Find Freelancers</h1>
-          <p>Search PattayaPal creators by role, rank, skill, and profile fit before opening a hire request.</p>
+          <p>Search creators by role, rank, or skill before opening a hire request.</p>
         </div>
 
         <div className="discovery-hud">
           <div className="discovery-hud-icon">
-            <GasIcon gas={currentUser?.gas || 0} size="34px" />
+            <GasIcon gas={currentUser?.gas || 0} size="22px" />
           </div>
-          <div>
+          <div className="discovery-hud-copy">
             <span>Energy</span>
             <strong>{currentUser?.gas || 0}%</strong>
           </div>
@@ -206,38 +206,39 @@ function Discovery() {
       </section>
 
       <section className="discovery-search-panel">
-        {/* ── Mode Toggle ── */}
-        <div className="discovery-mode-toggle">
-          <button
-            type="button"
-            onClick={() => switchMode('people')}
-            className={`discovery-mode-btn ${searchMode === 'people' ? 'active' : ''}`}
-          >
-            <FiUsers size={15} /> People
-          </button>
-          <button
-            type="button"
-            onClick={() => switchMode('posts')}
-            className={`discovery-mode-btn ${searchMode === 'posts' ? 'active' : ''}`}
-          >
-            <FiFileText size={15} /> Posts
-          </button>
-        </div>
+        <div className="discovery-search-top">
+          <div className="discovery-mode-toggle">
+            <button
+              type="button"
+              onClick={() => switchMode('people')}
+              className={`discovery-mode-btn ${searchMode === 'people' ? 'active' : ''}`}
+            >
+              <FiUsers size={14} /> People
+            </button>
+            <button
+              type="button"
+              onClick={() => switchMode('posts')}
+              className={`discovery-mode-btn ${searchMode === 'posts' ? 'active' : ''}`}
+            >
+              <FiFileText size={14} /> Posts
+            </button>
+          </div>
 
-        <div className="discovery-search-box">
-          <FiSearch size={20} />
-          <input
-            type="text"
-            placeholder={searchMode === 'posts' ? 'ค้นหาเนื้อหาโพสต์ หรือชื่อผู้โพสต์...' : 'Search by skill, role, or creator name...'}
-            value={searchQuery}
-            onFocus={() => searchMode === 'people' && setShowSkillSuggestions(true)}
-            onBlur={() => window.setTimeout(() => setShowSkillSuggestions(false), 140)}
-            onChange={(e) => handleSearch(e.target.value)}
-          />
-          {(searchLoading || postsLoading) && <PremiumLoader bare size="small" />}
-          <button type="button" onClick={() => handleSearch(searchQuery)}>
-            Search
-          </button>
+          <div className="discovery-search-box">
+            <FiSearch size={16} />
+            <input
+              type="text"
+              placeholder={searchMode === 'posts' ? 'ค้นหาเนื้อหาโพสต์ หรือชื่อผู้โพสต์...' : 'Search by skill, role, or name...'}
+              value={searchQuery}
+              onFocus={() => searchMode === 'people' && setShowSkillSuggestions(true)}
+              onBlur={() => window.setTimeout(() => setShowSkillSuggestions(false), 140)}
+              onChange={(e) => handleSearch(e.target.value)}
+            />
+            {(searchLoading || postsLoading) && <PremiumLoader bare size="small" />}
+            <button type="button" onClick={() => handleSearch(searchQuery)}>
+              Search
+            </button>
+          </div>
         </div>
 
         {/* Skill suggestions — People mode only */}
@@ -432,24 +433,27 @@ function TalentCard({ freelancer, itemVariants, onHire }) {
   return (
     <motion.article variants={itemVariants} className="talent-card">
       <div className="talent-card-top">
-        <ProfileFrame rank={rank} points={freelancer.points || 0} size="78px">
+        <ProfileFrame rank={rank} points={freelancer.points || 0} size="52px" showBadge={false} showXpRing={false}>
           <div className="talent-avatar">
             {profileImage ? (
               <img src={getFullUrl(profileImage)} alt={name} />
             ) : (
-              <FiUsers size={26} />
+              <FiUsers size={20} />
             )}
           </div>
         </ProfileFrame>
+
+        <div className="talent-card-identity">
+          <Link to={`/profile/${freelancer._id}`}>
+            <h3>{name}</h3>
+          </Link>
+          <p>{profession}</p>
+        </div>
+
         <span className="talent-rank">{rank}</span>
       </div>
 
-      <div className="talent-card-body">
-        <Link to={`/profile/${freelancer._id}`}>
-          <h3>{name}</h3>
-        </Link>
-        <p>{profession}</p>
-
+      {skills.length > 0 && (
         <div className="talent-skills">
           {skills.slice(0, 3).map((skill, index) => {
             const label = getSkillLabel(skill);
@@ -457,17 +461,17 @@ function TalentCard({ freelancer, itemVariants, onHire }) {
           })}
           {skills.length > 3 && <em>+{skills.length - 3}</em>}
         </div>
-      </div>
+      )}
 
       <div className="talent-actions">
         <button type="button" onClick={onHire}>
-          <FiBriefcase size={15} /> Hire
+          <FiBriefcase size={13} /> Hire
         </button>
-        <Link to={`/profile/${freelancer._id}`} aria-label={`View ${name} profile`}>
-          <FiGrid size={16} />
+        <Link to={`/profile/${freelancer._id}`} className="talent-icon-link" aria-label={`View ${name} works`}>
+          <FiGrid size={14} />
         </Link>
         <Link to={`/profile/${freelancer._id}`} className="talent-profile-link">
-          Profile <FiArrowRight size={14} />
+          Profile <FiArrowRight size={13} />
         </Link>
       </div>
     </motion.article>

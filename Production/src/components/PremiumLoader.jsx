@@ -5,8 +5,8 @@ const MotionDiv = motion.div;
 
 export default function PremiumLoader({
   fullScreen = true,
-  text = 'LOADING PATTAYAPAL',
-  subtext = 'OPTIMIZING EXPERIENCE',
+  text = 'Loading PattayaPal',
+  subtext = 'Preparing your workspace...',
   size = 'medium',
   bare = false,
 }) {
@@ -40,13 +40,12 @@ export default function PremiumLoader({
     <div className="premium-loader-container">
       {loaderElement}
       {text && (
-        <div style={{ display: 'flex', flexDirection: 'column', gap: '8px' }}>
-          <h3
-            className="premium-loader-text"
-            style={{ fontSize: isSmall ? '0.85rem' : '0.95rem' }}
+        <div className="premium-loader-copy">
+          <p
+            className={`premium-loader-text ${isSmall ? 'is-small' : ''}`}
           >
             {text}
-          </h3>
+          </p>
           {subtext && !isSmall && (
             <span className="premium-loader-subtext">{subtext}</span>
           )}
@@ -111,10 +110,10 @@ export default function PremiumLoader({
       <div
         style={{
           position: 'absolute',
-          width: '500px',
-          height: '500px',
-          background: 'radial-gradient(circle, rgba(255, 87, 51, 0.22) 0%, transparent 70%)',
-          filter: 'blur(60px)',
+          width: 'min(360px, 85vw)',
+          height: 'min(360px, 85vw)',
+          background: 'radial-gradient(circle, rgba(255, 87, 51, 0.14) 0%, transparent 70%)',
+          filter: 'blur(48px)',
           pointerEvents: 'none',
           zIndex: -1,
         }}

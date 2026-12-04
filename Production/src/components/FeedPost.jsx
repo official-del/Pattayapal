@@ -272,90 +272,61 @@ const FeedPost = React.memo(({ post, onPostDeleted, isCommentsOpen = false, onTo
 
   return (
     <motion.div
-      initial={{ opacity: 0, scale: 0.98 }}
+      initial={{ opacity: 0, scale: 0.99 }}
       animate={{ opacity: 1, scale: 1 }}
       className="feed-post-card"
-      style={{
-        position: 'relative', overflow: 'hidden', padding: 'clamp(16px, 4vw, 40px)', borderRadius: 'clamp(24px, 5vw, 50px)',
-        marginBottom: 'clamp(10px, 2vw, 15px)', border: '1px solid rgba(255,255,255,0.03)', background: 'rgba(255,255,255,0.01)', boxSizing: 'border-box'
-      }}
     >
       {/* ๐€ Signal Category Beam */}
       <div style={{ position: 'absolute', left: 0, right: 0, top: 0, height: '3px', background: 'var(--accent)', opacity: 0.9, borderRadius: '10px 10px 0 0' }} />
 
       {/* Operative Header */}
-      <div className="feed-post-header" style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 'clamp(20px, 4vw, 30px)', gap: 'clamp(12px, 2vw, 20px)' }}>
-        <div className="feed-post-author-block" style={{ display: 'flex', alignItems: 'center', gap: 'clamp(12px, 2vw, 20px)', minWidth: 0 }}>
-          <Link to={`/profile/${post.author?._id}`} style={{ textDecoration: 'none', flexShrink: 0 }}>
+      <div className="feed-post-header">
+        <div className="feed-post-author-block">
+          <Link to={`/profile/${post.author?._id}`} className="feed-post-avatar-link">
             <OptimizedImage 
               src={displayAuthor?.profileImage?.url ? (getFullUrl(displayAuthor.profileImage.url) + (isAuthor ? `?t=${profileUpdateTag}` : '')) : 'https://via.placeholder.com/60'} 
-              style={{ width: 'clamp(45px, 10vw, 60px)', height: 'clamp(45px, 10vw, 60px)', borderRadius: '50%', background: '#000', border: `2px solid rgba(255,255,255,0.05)` }} 
+              className="feed-post-avatar"
               alt="" 
             />
           </Link>
-          <div style={{ minWidth: 0, flex: 1 }}>
-            <div style={{ display: 'flex', alignItems: 'center', gap: 'clamp(8px, 1.5vw, 12px)', flexWrap: 'wrap' }}>
-              <Link className="feed-post-author-name" to={`/profile/${post.author?._id}`} style={{ textDecoration: 'none', color: '#fff', fontWeight: '700', fontSize: 'clamp(0.9rem, 2vw, 1.2rem)', letterSpacing: '-0.3px', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
+          <div className="feed-post-author-meta">
+            <div className="feed-post-author-row">
+              <Link className="feed-post-author-name" to={`/profile/${post.author?._id}`}>
                 {post.author?.name || 'Unknown Operative'}
               </Link>
             </div>
-            <div style={{ display: 'flex', alignItems: 'center', gap: '8px', color: '#222', fontSize: 'clamp(0.65rem, 1.2vw, 0.75rem)', fontWeight: '700', marginTop: '6px' }}>
+            <div className="feed-post-timestamp">
               <FiClock size={12} /> {new Date(post.createdAt).toLocaleDateString('th-TH', { day: 'numeric', month: 'short', year: 'numeric' })}
             </div>
           </div>
         </div>
 
-        <div className="feed-post-header-actions" style={{ display: 'flex', alignItems: 'center', gap: 'clamp(8px, 1.5vw, 12px)' }}>
+        <div className="feed-post-header-actions">
           {isAuthor && (
             <motion.button 
-              whileHover={{ scale: 1.1, background: 'rgba(255, 255, 255, 0.1)', color: '#fff' }} 
+              whileHover={{ scale: 1.05 }} 
               onClick={() => setIsEditing(true)} 
-              style={{ 
-                background: 'rgba(255,255,255,0.05)', 
-                border: '1px solid rgba(255,255,255,0.1)', 
-                color: '#888', 
-                cursor: 'pointer', 
-                padding: 'clamp(8px, 1.5vw, 12px)', 
-                borderRadius: '15px', 
-                flexShrink: 0,
-                display: 'flex',
-                alignItems: 'center',
-                justifyContent: 'center',
-                transition: 'all 0.2s ease',
-                marginRight: '8px'
-              }}
-                      title="แก้ไขโพสต์"
+              className="feed-post-icon-btn"
+              title="แก้ไขโพสต์"
             >
-              <svg stroke='currentColor' fill='none' strokeWidth='2' viewBox='0 0 24 24' strokeLinecap='round' strokeLinejoin='round' height='18' width='18' xmlns='http://www.w3.org/2000/svg'><path d='M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7'></path><path d='M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z'></path></svg>
+              <svg stroke='currentColor' fill='none' strokeWidth='2' viewBox='0 0 24 24' strokeLinecap='round' strokeLinejoin='round' height='15' width='15' xmlns='http://www.w3.org/2000/svg'><path d='M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7'></path><path d='M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z'></path></svg>
             </motion.button>
           )}
-            <motion.button 
-            whileHover={{ scale: 1.1, background: 'rgba(255,255,255,0.1)' }}
-            whileTap={{ scale: 0.9 }}
+          <motion.button 
+            whileHover={{ scale: 1.05 }}
+            whileTap={{ scale: 0.95 }}
             onClick={handleShare}
-            style={{ 
-              background: copied ? 'rgba(34, 197, 94, 0.1)' : 'rgba(255,255,255,0.05)', 
-              border: `1px solid ${copied ? 'var(--accent)' : 'rgba(255,255,255,0.1)'}`, 
-              color: copied ? 'var(--accent)' : '#888', 
-              cursor: 'pointer', 
-              padding: 'clamp(8px, 1.5vw, 12px)', 
-              borderRadius: '15px', 
-              display: 'flex',
-              alignItems: 'center',
-              justifyContent: 'center',
-              transition: 'all 0.2s ease',
-              position: 'relative'
-            }}
-                      title="แชร์โพสต์"
+            className={`feed-post-icon-btn ${copied ? 'is-copied' : ''}`}
+            title="แชร์โพสต์"
           >
-            {copied ? <FiZap style={{ width: '18px', height: '18px' }} /> : <FiShare2 style={{ width: '18px', height: '18px' }} />}
+            {copied ? <FiZap size={15} /> : <FiShare2 size={15} />}
             <AnimatePresence>
               {copied && (
                 <motion.span
-                  initial={{ opacity: 0, y: 10 }}
+                  initial={{ opacity: 0, y: 8 }}
                   animate={{ opacity: 1, y: 0 }}
-                  exit={{ opacity: 0, y: -10 }}
-                  style={{ position: 'absolute', bottom: '-25px', left: '50%', transform: 'translateX(-50%)', fontSize: '10px', color: 'var(--accent)', fontWeight: '800', whiteSpace: 'nowrap' }}
+                  exit={{ opacity: 0, y: -8 }}
+                  className="feed-post-copied-tag"
                 >
                   COPIED!
                 </motion.span>
@@ -365,24 +336,12 @@ const FeedPost = React.memo(({ post, onPostDeleted, isCommentsOpen = false, onTo
 
           {canDelete && (
             <motion.button 
-              whileHover={{ scale: 1.1, background: 'rgba(239, 68, 68, 0.1)', color: '#ef4444' }} 
+              whileHover={{ scale: 1.05 }} 
               onClick={handleDeletePost} 
-              style={{ 
-                background: 'rgba(255,255,255,0.05)', 
-                border: '1px solid rgba(255,255,255,0.1)', 
-                color: '#888', 
-                cursor: 'pointer', 
-                padding: 'clamp(8px, 1.5vw, 12px)', 
-                borderRadius: '15px', 
-                flexShrink: 0,
-                display: 'flex',
-                alignItems: 'center',
-                justifyContent: 'center',
-                transition: 'all 0.2s ease'
-              }}
-                      title="ลบโพสต์"
+              className="feed-post-icon-btn is-danger"
+              title="ลบโพสต์"
             >
-              <FiTrash2 style={{ width: '18px', height: '18px' }} />
+              <FiTrash2 size={15} />
             </motion.button>
           )}
         </div>
@@ -390,68 +349,37 @@ const FeedPost = React.memo(({ post, onPostDeleted, isCommentsOpen = false, onTo
 
       {/* Intelligence Payload */}
       {isEditing ? (
-        <div style={{ marginBottom: '20px' }}>
+        <div className="feed-post-edit-box">
           <textarea
             value={editContent}
             onChange={(e) => setEditContent(e.target.value)}
-            style={{
-              width: '100%',
-              minHeight: '100px',
-              background: 'rgba(0,0,0,0.5)',
-              border: '1px solid rgba(255,255,255,0.2)',
-              color: '#fff',
-              padding: '12px',
-              borderRadius: '10px',
-              fontSize: '1rem',
-              resize: 'vertical',
-              marginBottom: '10px',
-              fontFamily: 'inherit'
-            }}
+            className="feed-post-edit-textarea"
           />
-          <div style={{ display: 'flex', gap: '10px', justifyContent: 'flex-end' }}>
+          <div className="feed-post-edit-actions">
             <button
               onClick={() => {
                 setIsEditing(false);
                 setEditContent(postContent);
               }}
-              style={{
-                background: 'rgba(255,255,255,0.1)',
-                color: '#fff',
-                border: 'none',
-                padding: '6px 12px',
-                borderRadius: '6px',
-                cursor: 'pointer'
-              }}
+              className="feed-post-edit-cancel"
             >
-                    ยกเลิก
+              ยกเลิก
             </button>
             <button
               onClick={handleUpdatePost}
-              style={{
-                background: 'var(--accent)',
-                color: '#000',
-                border: 'none',
-                padding: '6px 12px',
-                borderRadius: '6px',
-                cursor: 'pointer',
-                fontWeight: 'bold'
-              }}
+              className="feed-post-edit-save"
             >
-                    บันทึก
+              บันทึก
             </button>
           </div>
         </div>
       ) : (
-        <div style={{ fontSize: 'clamp(0.9rem, 2vw, 1.25rem)', lineHeight: 1.7, color: '#aaa', marginBottom: post.sharedPackage ? '16px' : 'clamp(20px, 4vw, 30px)', fontWeight: '500', whiteSpace: 'pre-line', padding: '0 clamp(0px, 1vw, 5px)', wordBreak: 'break-word', overflowWrap: 'break-word' }}>
+        <div className={`feed-post-body ${post.sharedPackage ? 'has-package' : ''}`}>
           {renderContentWithLinks(displayedContent)}
           {isLongText && (
             <button 
               onClick={() => setIsExpandedText(!isExpandedText)}
-              style={{ 
-                background: 'none', border: 'none', color: 'var(--accent)', 
-                fontWeight: '600', fontSize: '0.9rem', padding: '0', 
-                marginTop: '5px', cursor: 'pointer', textDecoration: 'underline', display: 'block'
-              }}
+              className="feed-post-readmore"
             >
               {isExpandedText ? 'แสดงน้อยลง' : 'อ่านเพิ่มเติม...'}
             </button>
@@ -465,27 +393,24 @@ const FeedPost = React.memo(({ post, onPostDeleted, isCommentsOpen = false, onTo
         const ownerId = pkg.ownerId || post.author?._id || post.author?.id;
         const profilePath = pkg.ownerUsername ? `/${pkg.ownerUsername}?tab=packages` : `/profile/${ownerId}?tab=packages`;
         return (
-          <div style={{ marginBottom: 'clamp(20px, 4vw, 30px)', borderRadius: '20px', overflow: 'hidden', border: '1px solid rgba(255,87,51,0.18)', background: 'linear-gradient(145deg, rgba(255,87,51,0.06), rgba(0,0,0,0.4))', position: 'relative' }}>
-            {/* Header accent strip */}
-            <div style={{ height: '3px', background: 'linear-gradient(90deg, var(--accent), transparent)' }} />
-            <div style={{ padding: 'clamp(16px,3vw,24px)' }}>
-              {/* Kicker */}
-              <div style={{ display: 'flex', alignItems: 'center', gap: '8px', marginBottom: '12px' }}>
-                <FiZap size={13} style={{ color: 'var(--accent)' }} />
-                <span style={{ fontSize: '0.7rem', fontWeight: '800', letterSpacing: '2px', color: 'var(--accent)', textTransform: 'uppercase' }}>Service Package</span>
+          <div className="feed-package-card">
+            <div className="feed-package-strip" />
+            <div className="feed-package-inner">
+              <div className="feed-package-kicker-row">
+                <FiZap size={12} style={{ color: 'var(--accent)' }} />
+                <span className="feed-package-kicker">Service Package</span>
                 {pkg.ownerName && (
-                  <span style={{ marginLeft: 'auto', fontSize: '0.72rem', color: 'rgba(255,255,255,0.35)', fontWeight: '600' }}>by {pkg.ownerName}</span>
+                  <span className="feed-package-owner">by {pkg.ownerName}</span>
                 )}
               </div>
 
-              {/* Cover Images Slider */}
               {pkg.coverImages && pkg.coverImages.length > 0 && (
-                 <div style={{ margin: '0 -24px 16px -24px', display: 'flex', overflowX: 'auto', scrollSnapType: 'x mandatory', scrollbarWidth: 'none', msOverflowStyle: 'none' }} className="hide-scrollbar">
+                 <div className="feed-package-slider hide-scrollbar">
                     {pkg.coverImages.map((img, idx) => (
-                       <div key={idx} style={{ flex: '0 0 100%', scrollSnapAlign: 'start', height: '220px', position: 'relative' }}>
-                          <img src={getFullUrl(img.url)} alt={`cover-${idx}`} style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
+                       <div key={idx} className="feed-package-slide">
+                          <img src={getFullUrl(img.url)} alt={`cover-${idx}`} />
                           {pkg.coverImages.length > 1 && (
-                             <div style={{ position: 'absolute', bottom: '10px', right: '10px', background: 'rgba(0,0,0,0.6)', padding: '2px 8px', borderRadius: '10px', fontSize: '10px', color: '#fff', fontWeight: 'bold' }}>
+                             <div className="feed-package-slide-count">
                                 {idx + 1}/{pkg.coverImages.length}
                              </div>
                           )}
@@ -494,61 +419,46 @@ const FeedPost = React.memo(({ post, onPostDeleted, isCommentsOpen = false, onTo
                  </div>
               )}
 
-              {/* Title & Price row */}
-              <div style={{ display: 'flex', alignItems: 'flex-start', justifyContent: 'space-between', gap: '12px', marginBottom: '10px' }}>
-                <h4 style={{ margin: 0, fontSize: 'clamp(1rem,2.5vw,1.25rem)', fontWeight: '800', color: '#fff', lineHeight: 1.3, flex: 1 }}>{pkg.title}</h4>
-                <div style={{ display: 'flex', alignItems: 'center', gap: '5px', background: 'rgba(255,87,51,0.12)', border: '1px solid rgba(255,87,51,0.25)', borderRadius: '10px', padding: '6px 12px', whiteSpace: 'nowrap', flexShrink: 0 }}>
-                  <span style={{ display: 'inline-flex', alignItems: 'center', justifyContent: 'center', width: '18px', height: '18px', background: 'var(--accent)', borderRadius: '50%', fontSize: '0.6rem', fontWeight: '900', color: '#fff', flexShrink: 0 }}>P</span>
-                  <span style={{ fontSize: '0.78rem', fontWeight: '900', color: 'var(--accent)' }}>{Number(pkg.price || 0).toLocaleString()}</span>
-                  <span style={{ fontSize: '0.65rem', color: 'rgba(255,255,255,0.4)', fontWeight: '600' }}>Coins</span>
+              <div className="feed-package-title-row">
+                <h4 className="feed-package-title">{pkg.title}</h4>
+                <div className="feed-package-price">
+                  <span className="feed-package-coin">P</span>
+                  <span className="feed-package-amount">{Number(pkg.price || 0).toLocaleString()}</span>
+                  <span className="feed-package-unit">Coins</span>
                 </div>
               </div>
 
-              {/* Delivery time */}
               {pkg.deliveryTime && (
-                <div style={{ display: 'flex', alignItems: 'center', gap: '6px', color: 'rgba(255,255,255,0.4)', fontSize: '0.78rem', fontWeight: '600', marginBottom: '12px' }}>
+                <div className="feed-package-delivery">
                   <FiClock size={12} />
-              <span>{pkg.deliveryTime} วัน Delivery</span>
+                  <span>{pkg.deliveryTime} วัน Delivery</span>
                 </div>
               )}
 
-              {/* Description */}
               {pkg.description && (
-                <p style={{ margin: '0 0 14px', fontSize: '0.85rem', color: 'rgba(255,255,255,0.5)', lineHeight: 1.6, display: '-webkit-box', WebkitLineClamp: 2, WebkitBoxOrient: 'vertical', overflow: 'hidden' }}>
+                <p className="feed-package-desc">
                   {pkg.description}
                 </p>
               )}
 
-              {/* Features */}
               {pkg.features?.length > 0 && (
-                <div style={{ display: 'flex', flexWrap: 'wrap', gap: '6px', marginBottom: '16px' }}>
+                <div className="feed-package-features">
                   {pkg.features.slice(0, 4).map((f, i) => (
-                    <span key={i} style={{ display: 'inline-flex', alignItems: 'center', gap: '5px', fontSize: '0.72rem', fontWeight: '700', color: 'rgba(255,255,255,0.72)', background: 'rgba(255,255,255,0.05)', border: '1px solid rgba(255,255,255,0.08)', borderRadius: '6px', padding: '4px 10px' }}>
+                    <span key={i} className="feed-package-feature">
                       <FiCheck size={11} style={{ color: 'var(--accent)', flexShrink: 0 }} />
                       <span>{f}</span>
                     </span>
                   ))}
-                  {pkg.features.length > 4 && <span style={{ fontSize: '0.7rem', color: 'rgba(255,255,255,0.3)', padding: '3px 6px' }}>+{pkg.features.length - 4} more</span>}
+                  {pkg.features.length > 4 && <span className="feed-package-more">+{pkg.features.length - 4} more</span>}
                 </div>
               )}
 
-              {/* CTA Buttons */}
-              <div style={{ display: 'flex', gap: '10px', marginTop: '4px' }}>
-                <Link
-                  to={profilePath}
-                  style={{ flex: 1, display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '6px', minHeight: '40px', borderRadius: '10px', border: '1px solid rgba(255,255,255,0.1)', background: 'rgba(255,255,255,0.05)', color: '#fff', fontSize: '0.8rem', fontWeight: '700', textDecoration: 'none', transition: '0.2s' }}
-                  onMouseEnter={e => e.currentTarget.style.background = 'rgba(255,255,255,0.1)'}
-                  onMouseLeave={e => e.currentTarget.style.background = 'rgba(255,255,255,0.05)'}
-                >
+              <div className="feed-package-ctas">
+                <Link to={profilePath} className="feed-package-btn-secondary">
                   <FiActivity size={13} />
                   ดูแพ็กเกจ
                 </Link>
-                <Link
-                  to={profilePath}
-                  style={{ flex: 2, display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '6px', minHeight: '40px', borderRadius: '10px', border: '2px solid #000', background: 'var(--accent)', color: '#fff', fontSize: '0.82rem', fontWeight: '900', textDecoration: 'none', boxShadow: '3px 3px 0 #000', transition: 'transform 0.15s ease, box-shadow 0.15s ease' }}
-                  onMouseEnter={e => { e.currentTarget.style.transform = 'translate(-1px,-1px)'; e.currentTarget.style.boxShadow = '4px 4px 0 #000'; }}
-                  onMouseLeave={e => { e.currentTarget.style.transform = 'none'; e.currentTarget.style.boxShadow = '3px 3px 0 #000'; }}
-                >
+                <Link to={profilePath} className="feed-package-btn-primary">
                   <FiBriefcase size={13} />
                   จ้างงานเลย
                 </Link>
@@ -576,8 +486,8 @@ const FeedPost = React.memo(({ post, onPostDeleted, isCommentsOpen = false, onTo
           const isVideo = isVideoUrl(m.url) || mimeType.startsWith('video/');
           if (isVideo) {
              return (
-               <div style={{ width: '100%', background: '#050505', display: 'flex', justifyContent: 'center', alignItems: 'center' }}>
-                 <HoverVideoPlayer src={getFullUrl(m.url)} style={{ width: '100%', height: 'auto', maxHeight: 'min(78vh, 650px)', objectFit: 'contain', ...customStyle }} />
+               <div className="feed-media-video-wrap">
+                 <HoverVideoPlayer src={getFullUrl(m.url)} style={{ width: '100%', height: 'auto', maxHeight: 'min(48vh, 400px)', objectFit: 'contain', ...customStyle }} />
                </div>
              );
           }
@@ -591,31 +501,20 @@ const FeedPost = React.memo(({ post, onPostDeleted, isCommentsOpen = false, onTo
           );
         };
 
-        const gridStyle = {
-          marginBottom: 'clamp(20px, 4vw, 35px)',
-          borderRadius: 'clamp(12px, 3vw, 24px)',
-          overflow: 'hidden',
-          background: '#050505',
-          border: '1px solid rgba(255,255,255,0.06)',
-          display: 'grid',
-          gap: '3px'
-        };
-
         if (total === 1) {
           const m0 = mediaItems[0];
           const mimeType0 = m0.mimetype || m0.type || m0.mimeType || '';
           const isVideo0 = isVideoUrl(m0.url) || mimeType0.startsWith('video/');
           if (isVideo0) {
-            // วิดีโอ: แสดงเต็มสัดส่วน (ไม่ครอป และคุมความสูงไม่ให้ยาวย้วยหรือกระพริบ)
             return (
-              <div style={{ ...gridStyle, maxHeight: 'min(78vh, 650px)', overflow: 'hidden', background: '#000', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
-                {renderMedia(0, { width: '100%', height: 'auto', maxHeight: 'min(78vh, 650px)', objectFit: 'contain' })}
+              <div className="feed-media-grid feed-media-single-video">
+                {renderMedia(0, { width: '100%', height: 'auto', maxHeight: 'min(48vh, 400px)', objectFit: 'contain' })}
               </div>
             );
           }
           return (
-            <div style={{ ...gridStyle, aspectRatio: undefined, maxHeight: 'min(75vh, 700px)', display: 'flex', alignItems: 'center', justifyContent: 'center', background: '#0a0a0a', overflow: 'hidden' }}>
-               {renderMedia(0, { maxHeight: 'min(75vh, 700px)', height: 'auto', width: '100%', objectFit: 'contain' })}
+            <div className="feed-media-grid feed-media-single-img">
+               {renderMedia(0, { maxHeight: 'min(48vh, 420px)', height: 'auto', width: '100%', objectFit: 'contain' })}
             </div>
           );
         }
@@ -623,16 +522,15 @@ const FeedPost = React.memo(({ post, onPostDeleted, isCommentsOpen = false, onTo
         if (total === 2) {
           const hasVideo2 = mediaItems.slice(0, 2).some(m => isVideoUrl(m.url) || (m.mimetype || m.type || '').startsWith('video/'));
           if (hasVideo2) {
-            // มีวิดีโอ: stack แนวตั้งให้เห็นเต็ม
             return (
-              <div style={{ ...gridStyle, display: 'flex', flexDirection: 'column', overflow: 'visible' }}>
+              <div className="feed-media-grid feed-media-video-stack">
                 {renderMedia(0)}
                 {renderMedia(1)}
               </div>
             );
           }
           return (
-            <div style={{ ...gridStyle, gridTemplateColumns: '1fr 1fr', aspectRatio: '4/3' }}>
+            <div className="feed-media-grid feed-media-two">
                {renderMedia(0)}
                {renderMedia(1)}
             </div>
@@ -641,7 +539,7 @@ const FeedPost = React.memo(({ post, onPostDeleted, isCommentsOpen = false, onTo
 
         if (total === 3) {
           return (
-            <div style={{ ...gridStyle, gridTemplateColumns: '1fr 1fr', gridTemplateRows: '1fr 1fr', aspectRatio: '4/3' }}>
+            <div className="feed-media-grid feed-media-three">
                <div style={{ gridRow: 'span 2' }}>{renderMedia(0)}</div>
                <div>{renderMedia(1)}</div>
                <div>{renderMedia(2)}</div>
@@ -651,22 +549,14 @@ const FeedPost = React.memo(({ post, onPostDeleted, isCommentsOpen = false, onTo
 
         // 4 or more
         return (
-            <div style={{ ...gridStyle, gridTemplateColumns: '2fr 1fr', gridTemplateRows: 'repeat(3, 1fr)', aspectRatio: '4/3' }}>
+            <div className="feed-media-grid feed-media-four">
                <div style={{ gridRow: 'span 3' }}>{renderMedia(0)}</div>
                <div>{renderMedia(1)}</div>
                <div>{renderMedia(2)}</div>
-               <div style={{ position: 'relative', cursor: 'pointer' }} onClick={() => total > 4 ? openLightbox(3) : null}>
+               <div className="feed-media-more-cell" onClick={() => total > 4 ? openLightbox(3) : null}>
                  {renderMedia(3)}
                  {total > 4 && (
-                   <div 
-                     onClick={() => openLightbox(3)}
-                     style={{
-                       position: 'absolute', top: 0, left: 0, right: 0, bottom: 0,
-                       background: 'rgba(0,0,0,0.55)', backdropFilter: 'blur(5px)',
-                       display: 'flex', alignItems: 'center', justifyContent: 'center',
-                       color: '#fff', fontSize: '1.75rem', fontWeight: '800'
-                     }}
-                   >
+                   <div className="feed-media-more-overlay" onClick={() => openLightbox(3)}>
                      +{total - 3}
                    </div>
                  )}
@@ -676,33 +566,23 @@ const FeedPost = React.memo(({ post, onPostDeleted, isCommentsOpen = false, onTo
       })()}
 
 
-      <div className="feed-post-actions" style={{ display: 'flex', gap: 'clamp(10px, 2vw, 15px)', alignItems: 'center', flexWrap: 'wrap', justifyContent: 'flex-start' }}>
+      <div className="feed-post-actions">
         <motion.button
-          whileTap={{ scale: 0.95 }}
+          whileTap={{ scale: 0.96 }}
           onClick={handleLike}
           className={`feed-post-action ${isLiked ? 'is-active' : ''}`}
-          style={{
-            height: 'clamp(45px, 10vw, 60px)', borderRadius: '30px', border: `1px solid ${isLiked ? 'var(--accent)' : 'rgba(255,255,255,0.03)'}`,
-            display: 'flex', alignItems: 'center', gap: 'clamp(8px, 1.5vw, 12px)', cursor: 'pointer', padding: '0 clamp(15px, 3vw, 30px)',
-            color: isLiked ? 'var(--accent)' : '#fff', fontWeight: '700', fontSize: 'clamp(0.75rem, 1.3vw, 0.95rem)', transition: '0.3s', whiteSpace: 'nowrap'
-          }}
         >
-          <FiHeart fill={isLiked ? 'var(--accent)' : 'none'} style={{ width: '20px', height: '20px', flexShrink: 0 }} />
-          <span style={{ color: '#fff' }}>{likesCount} <span style={{ fontSize: 'clamp(0.6rem, 1vw, 0.7rem)', opacity: 0.5, marginLeft: '5px' }}>Like</span></span>
+          <FiHeart fill={isLiked ? 'var(--accent)' : 'none'} size={16} />
+          <span className="feed-post-action-count">{likesCount} <span className="feed-post-action-label">Like</span></span>
         </motion.button>
 
         <motion.button
-          whileTap={{ scale: 0.95 }}
+          whileTap={{ scale: 0.96 }}
           onClick={() => onToggleComments?.(post._id)}
           className={`feed-post-action ${isCommentsOpen ? 'is-active' : ''}`}
-          style={{
-            height: 'clamp(45px, 10vw, 60px)', borderRadius: '30px', border: '1px solid rgba(255,255,255,0.03)',
-            display: 'flex', alignItems: 'center', gap: 'clamp(8px, 1.5vw, 12px)', cursor: 'pointer', padding: '0 clamp(15px, 3vw, 30px)',
-            color: isCommentsOpen ? 'var(--accent)' : '#fff', fontWeight: '700', fontSize: 'clamp(0.75rem, 1.3vw, 0.95rem)', transition: '0.3s', whiteSpace: 'nowrap'
-          }}
         >
-          <FiMessageSquare style={{ width: '20px', height: '20px', flexShrink: 0 }} />
-          <span style={{ color: '#fff' }}>{comments.length} <span style={{ fontSize: 'clamp(0.6rem, 1vw, 0.7rem)', opacity: 0.5, marginLeft: '5px' }}>Comment</span></span>
+          <FiMessageSquare size={16} />
+          <span className="feed-post-action-count">{comments.length} <span className="feed-post-action-label">Comment</span></span>
         </motion.button>
 
       </div>
@@ -737,12 +617,12 @@ const FeedPost = React.memo(({ post, onPostDeleted, isCommentsOpen = false, onTo
                           <div className="feed-comment-text">{c.text}</div>
 
                           {/* Reply Actions */}
-                          <div style={{ display: 'flex', gap: 'clamp(10px, 2vw, 15px)', marginTop: '10px', flexWrap: 'wrap' }}>
-                            <button onClick={() => setReplyingTo(replyingTo === c._id ? null : c._id)} style={{ background: 'none', border: 'none', color: '#888', fontWeight: '700', fontSize: 'clamp(0.65rem, 1.1vw, 0.75rem)', cursor: 'pointer', padding: 0 }}>
+                          <div className="feed-comment-reply-actions">
+                            <button onClick={() => setReplyingTo(replyingTo === c._id ? null : c._id)} className="feed-reply-trigger">
                               ตอบกลับ
                             </button>
                             {c.replies?.length > 0 && (
-                              <button onClick={() => toggleReplies(c._id)} style={{ background: 'none', border: 'none', color: 'var(--accent)', fontWeight: '700', fontSize: 'clamp(0.65rem, 1.1vw, 0.75rem)', cursor: 'pointer', padding: 0 }}>
+                              <button onClick={() => toggleReplies(c._id)} className="feed-reply-toggle">
                                 {expandedReplies[c._id] ? 'ซ่อน' : `ดู ${c.replies.length} คำตอบ`}
                               </button>
                             )}
@@ -757,75 +637,30 @@ const FeedPost = React.memo(({ post, onPostDeleted, isCommentsOpen = false, onTo
                             initial={{ opacity: 0, y: -4, height: 0 }} 
                             animate={{ opacity: 1, y: 0, height: 'auto' }} 
                             exit={{ opacity: 0, y: -4, height: 0 }} 
-                            style={{ 
-                              marginLeft: 'clamp(28px, 6vw, 36px)', 
-                              marginTop: '8px', 
-                              marginBottom: '6px' 
-                            }}
+                            className="feed-reply-form-wrap"
                           >
                             <form 
                               onSubmit={(e) => handleReply(e, c._id)} 
-                              style={{ 
-                                display: 'flex', 
-                                alignItems: 'center', 
-                                gap: '8px', 
-                                background: 'rgba(255, 255, 255, 0.04)', 
-                                border: '1px solid rgba(255, 87, 51, 0.35)', 
-                                borderRadius: '9999px', 
-                                padding: '4px 6px 4px 14px', 
-                                boxShadow: '0 2px 10px rgba(0,0,0,0.3)',
-                                transition: 'border-color 0.2s ease',
-                                width: '100%',
-                                boxSizing: 'border-box'
-                              }}
+                              className="feed-reply-form"
                             >
                               <input 
                                 value={replyText} 
                                 onChange={e => setReplyText(e.target.value)} 
                                 placeholder="ตอบกลับคอมเมนต์นี้..." 
                                 autoFocus
-                                style={{ 
-                                  flex: 1, 
-                                  background: 'transparent', 
-                                  border: 'none', 
-                                  outline: 'none', 
-                                  color: '#fff', 
-                                  fontSize: '0.84rem', 
-                                  minWidth: 0,
-                                  padding: '4px 0'
-                                }} 
+                                className="feed-reply-input"
                               />
                               <button 
                                 type="button"
                                 onClick={() => setReplyingTo(null)}
-                                style={{
-                                  background: 'transparent',
-                                  border: 'none',
-                                  color: '#777',
-                                  fontSize: '0.78rem',
-                                  fontWeight: '600',
-                                  cursor: 'pointer',
-                                  padding: '4px 8px'
-                                }}
+                                className="feed-reply-cancel"
                               >
                                 ยกเลิก
                               </button>
                               <button 
                                 type="submit" 
                                 disabled={!replyText.trim()} 
-                                style={{ 
-                                  background: replyText.trim() ? 'var(--accent, #ff5733)' : 'rgba(255,255,255,0.08)', 
-                                  color: replyText.trim() ? '#fff' : '#666', 
-                                  border: 'none', 
-                                  borderRadius: '9999px', 
-                                  padding: '6px 14px', 
-                                  fontWeight: '700', 
-                                  cursor: replyText.trim() ? 'pointer' : 'default', 
-                                  flexShrink: 0, 
-                                  fontSize: '0.8rem',
-                                  transition: 'all 0.2s ease',
-                                  boxShadow: replyText.trim() ? '0 2px 8px rgba(255,87,51,0.3)' : 'none'
-                                }}
+                                className={`feed-reply-submit ${replyText.trim() ? 'is-ready' : ''}`}
                               >
                                 ส่ง
                               </button>
@@ -837,15 +672,15 @@ const FeedPost = React.memo(({ post, onPostDeleted, isCommentsOpen = false, onTo
                       {/* Render Replies */}
                       <AnimatePresence>
                         {expandedReplies[c._id] && c.replies?.length > 0 && (
-                          <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} style={{ marginLeft: 'clamp(32px, 8vw, 40px)', display: 'flex', flexDirection: 'column', gap: 'clamp(10px, 1.5vw, 15px)', marginTop: '5px', paddingLeft: 'clamp(8px, 1.5vw, 15px)' }}>
+                          <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} className="feed-replies-list">
                             {c.replies.map((reply, rIdx) => (
-                              <div key={reply._id || rIdx} style={{ display: 'flex', gap: 'clamp(8px, 1.5vw, 12px)', minWidth: 0 }}>
-                                <div style={{ width: 'clamp(28px, 7vw, 30px)', height: 'clamp(28px, 7vw, 30px)', borderRadius: '50%', background: '#000', border: '1px solid rgba(255,255,255,0.05)', overflow: 'hidden', flexShrink: 0 }}>
-                                  <img src={reply.user?.profileImage?.url ? getFullUrl(reply.user.profileImage.url) : 'https://via.placeholder.com/30'} style={{ width: '100%', height: '100%', objectFit: 'cover' }} alt="" />
+                              <div key={reply._id || rIdx} className="feed-reply-row">
+                                <div className="feed-reply-avatar">
+                                  <img src={reply.user?.profileImage?.url ? getFullUrl(reply.user.profileImage.url) : 'https://via.placeholder.com/30'} alt="" />
                                 </div>
-                                <div style={{ background: 'rgba(255,255,255,0.02)', padding: 'clamp(10px, 1.5vw, 12px) clamp(12px, 2vw, 18px)', borderRadius: 'clamp(16px, 2.5vw, 20px)', borderTopLeftRadius: '0', flex: 1, minWidth: 0, boxSizing: 'border-box' }}>
-                                  <span style={{ fontWeight: '700', fontSize: 'clamp(0.6rem, 1vw, 0.75rem)', color: 'var(--accent)' }}>@{reply.user?.name?.toUpperCase() || 'ANON USER'}</span>
-                                  <div style={{ fontSize: 'clamp(0.75rem, 1.3vw, 0.9rem)', color: '#777', marginTop: '4px', wordBreak: 'break-word', overflowWrap: 'break-word' }}>{reply.text}</div>
+                                <div className="feed-reply-bubble">
+                                  <span className="feed-reply-author">@{reply.user?.name?.toUpperCase() || 'ANON USER'}</span>
+                                  <div className="feed-reply-text">{reply.text}</div>
                                 </div>
                               </div>
                             ))}
@@ -869,7 +704,7 @@ const FeedPost = React.memo(({ post, onPostDeleted, isCommentsOpen = false, onTo
                       placeholder="เขียนความคิดเห็นของคุณ..."
                     />
                     <motion.button whileTap={{ scale: 0.9 }} type="submit" disabled={!commentText.trim()}>
-                      <FiSend style={{ width: '22px', height: '22px' }} />
+                      <FiSend size={16} />
                     </motion.button>
                   </div>
                 </form>

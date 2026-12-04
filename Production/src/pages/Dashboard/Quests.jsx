@@ -424,15 +424,15 @@ function Quests() {
     <main className="quests-page">
       <header className="quests-hero">
         <div className="quests-hero-copy">
-          <div className="quest-kicker"><FiTarget size={16} /><span>Quest Board</span></div>
+          <div className="quest-kicker"><FiTarget size={13} /><span>Quest Board</span></div>
           <h1>Daily Quests</h1>
-          <p>Complete creator tasks, submit proof when needed, and claim coin or XP rewards from one focused quest board.</p>
+          <p>Complete creator tasks, submit proof, and claim coin or XP rewards.</p>
         </div>
         <div className="quests-hero-actions">
-          <button type="button" className="quest-secondary-btn" onClick={refreshAll}><FiRefreshCw size={16} /> Refresh</button>
+          <button type="button" className="quest-secondary-btn" onClick={refreshAll}><FiRefreshCw size={14} /> Refresh</button>
           {isAdmin && (
             <button type="button" className="quest-primary-btn" onClick={() => { setEditQuest(null); setShowModal(true); }}>
-              <FiPlus size={17} /> New Quest
+              <FiPlus size={15} /> New Quest
             </button>
           )}
         </div>
@@ -569,56 +569,64 @@ function QuestCard({ quest, index, isAdmin, claimingId, onClaim, onAccept, onEdi
   return (
     <motion.article
       className={`quest-card is-${rewardTone} ${quest.isClaimed ? 'is-claimed' : ''} ${quest.isAccepted ? 'is-accepted' : ''}`}
-      initial={{ opacity: 0, y: 14 }}
+      initial={{ opacity: 0, y: 10 }}
       animate={{ opacity: 1, y: 0 }}
-      transition={{ delay: index * 0.035, duration: 0.22, ease: [0.22, 1, 0.36, 1] }}
+      transition={{ delay: Math.min(index * 0.025, 0.14), duration: 0.2, ease: [0.22, 1, 0.36, 1] }}
     >
-      <div className="quest-card-icon"><FiGift size={22} /></div>
+      <div className="quest-card-top">
+        <div className="quest-card-icon"><FiGift size={17} /></div>
 
-      <div className="quest-card-copy">
-        <div className="quest-card-title-row">
-          <h3>{quest.title}</h3>
-          {quest.requiredRank && quest.requiredRank !== 'All' && <span>{quest.requiredRank}+</span>}
-          {quest.isAccepted && !quest.isClaimed && <span className="is-active">Accepted</span>}
-          {quest.isClaimed && <span>Claimed</span>}
-        </div>
-
-        <div className="quest-card-meta">
-          {slotsLeft !== null && !quest.isClaimed && !quest.isAccepted && <span className={slotsLeft <= 3 ? 'is-danger' : ''}>{slotsLeft} slots left</span>}
-          {expiryCountdown && expiryCountdown !== 'expired' && !quest.isAccepted && !quest.isClaimed && <span className={isExpiringSoon ? 'is-danger' : ''}><FiClock size={12} /> Expires in {expiryCountdown}</span>}
-          {deadlineCountdown && deadlineCountdown !== 'expired' && quest.isAccepted && !quest.isClaimed && <span className={isDeadlineSoon ? 'is-danger' : 'is-warning'}><FiClock size={12} /> Due in {deadlineCountdown}</span>}
-        </div>
-
-        {quest.description && <p>{quest.description}</p>}
-
-        {(quest.isAccepted || !requiresAcceptance) && quest.checklist?.length > 0 && (
-          <div className="quest-checklist">
-            {quest.checklist.map((item, idx) => (
-              <div key={`${quest._id}-${idx}`} className={item.done ? 'is-done' : ''}>
-                <i>{item.done && <FiCheck size={11} />}</i>
-                <span>{item.label}</span>
-              </div>
-            ))}
+        <div className="quest-card-heading">
+          <div className="quest-card-title-row">
+            <h3>{quest.title}</h3>
+            {quest.requiredRank && quest.requiredRank !== 'All' && <span>{quest.requiredRank}+</span>}
+            {quest.isAccepted && !quest.isClaimed && <span className="is-active">Accepted</span>}
+            {quest.isClaimed && <span className="is-done-tag">Claimed</span>}
           </div>
-        )}
+
+          {(slotsLeft !== null || (expiryCountdown && expiryCountdown !== 'expired') || (deadlineCountdown && deadlineCountdown !== 'expired')) && (
+            <div className="quest-card-meta">
+              {slotsLeft !== null && !quest.isClaimed && !quest.isAccepted && <span className={slotsLeft <= 3 ? 'is-danger' : ''}>{slotsLeft} slots left</span>}
+              {expiryCountdown && expiryCountdown !== 'expired' && !quest.isAccepted && !quest.isClaimed && <span className={isExpiringSoon ? 'is-danger' : ''}><FiClock size={11} /> {expiryCountdown}</span>}
+              {deadlineCountdown && deadlineCountdown !== 'expired' && quest.isAccepted && !quest.isClaimed && <span className={isDeadlineSoon ? 'is-danger' : 'is-warning'}><FiClock size={11} /> Due {deadlineCountdown}</span>}
+            </div>
+          )}
+        </div>
+
+        <div className="quest-rewards">
+          {quest.coinReward > 0 && <strong className="is-coin">+{quest.coinReward} <CoinIcon size={15} /></strong>}
+          {quest.xpReward > 0 && <strong className="is-xp">+{quest.xpReward} <FiZap size={13} /></strong>}
+        </div>
       </div>
 
-      <aside className="quest-card-side">
-        <div className="quest-rewards">
-          {quest.coinReward > 0 && <strong className="is-coin">+{quest.coinReward} <CoinIcon size={20} /></strong>}
-          {quest.xpReward > 0 && <strong className="is-xp">+{quest.xpReward} <FiZap size={16} /></strong>}
-        </div>
+      {(quest.description || ((quest.isAccepted || !requiresAcceptance) && quest.checklist?.length > 0)) && (
+        <div className="quest-card-copy">
+          {quest.description && <p>{quest.description}</p>}
 
+          {(quest.isAccepted || !requiresAcceptance) && quest.checklist?.length > 0 && (
+            <div className="quest-checklist">
+              {quest.checklist.map((item, idx) => (
+                <div key={`${quest._id}-${idx}`} className={item.done ? 'is-done' : ''}>
+                  <i>{item.done && <FiCheck size={10} />}</i>
+                  <span>{item.label}</span>
+                </div>
+              ))}
+            </div>
+          )}
+        </div>
+      )}
+
+      <footer className="quest-card-side">
         {isAdmin ? (
           <div className="quest-admin-actions">
-            <span>Admin view</span>
+            <span>Admin controls</span>
             <div>
-              <button type="button" onClick={() => onEdit(quest)} title="Edit"><FiEdit size={14} /></button>
-              <button type="button" onClick={() => onDelete(quest._id)} title="Delete" className="is-danger"><FiTrash2 size={14} /></button>
+              <button type="button" onClick={() => onEdit(quest)} title="Edit"><FiEdit size={13} /></button>
+              <button type="button" onClick={() => onDelete(quest._id)} title="Delete" className="is-danger"><FiTrash2 size={13} /></button>
             </div>
           </div>
         ) : quest.isClaimed ? (
-          <button type="button" className="quest-action-btn is-disabled" disabled><FiCheckCircle size={14} /> Claimed</button>
+          <button type="button" className="quest-action-btn is-disabled" disabled><FiCheckCircle size={13} /> Claimed</button>
         ) : (!quest.isAccepted && requiresAcceptance) ? (
           <button type="button" className="quest-action-btn" onClick={() => onAccept(quest)} disabled={isClaiming || (slotsLeft !== null && slotsLeft <= 0)}>
             {isClaiming ? 'Please wait...' : 'Accept Quest'}
@@ -632,7 +640,7 @@ function QuestCard({ quest, index, isAdmin, claimingId, onClaim, onAccept, onEdi
         ) : (
           <button type="button" className="quest-action-btn is-disabled" disabled>Incomplete</button>
         )}
-      </aside>
+      </footer>
     </motion.article>
   );
 }

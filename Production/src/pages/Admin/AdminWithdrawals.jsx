@@ -278,7 +278,7 @@ function AdminWithdrawals() {
 
         {/* ── Data List ── */}
         {loading ? (
-          <PremiumLoader fullScreen={false} text="Syncing Matrix..." subtext="กำลังโหลดรายการถอนเงิน..." />
+          <PremiumLoader fullScreen={false} text="Syncing Matrix..." subtext="Loading withdrawal requests..." />
         ) : filtered.length === 0 ? (
           <div style={{ textAlign: 'center', padding: '100px 0', border: `1px dashed ${COLORS.glassBorder}`, borderRadius: 40 }}>
             <FiInbox size={50} color="#151515" />

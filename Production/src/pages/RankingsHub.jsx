@@ -46,20 +46,20 @@ function ScoreValue({ user, category, size = 'md' }) {
 
 function PodiumCard({ user, rankNum, category }) {
   const isFirst = rankNum === 1;
-  const frameSize = isFirst ? 124 : 104;
-  const avatarSize = isFirst ? 108 : 90;
+  const frameSize = isFirst ? 56 : 50;
+  const avatarSize = isFirst ? 48 : 42;
 
   return (
     <MotionDiv
       className={`rankings-podium-card rank-${rankNum} ${isFirst ? 'is-first' : ''}`}
-      initial={{ opacity: 0, y: 18 }}
+      initial={{ opacity: 0, y: 12 }}
       animate={{ opacity: 1, y: 0 }}
-      transition={{ duration: 0.26, delay: rankNum * 0.04, ease: [0.22, 1, 0.36, 1] }}
+      transition={{ duration: 0.22, delay: rankNum * 0.03, ease: [0.22, 1, 0.36, 1] }}
     >
       <div className="rankings-podium-rank">#{rankNum}</div>
 
       <Link to={`/profile/${user._id}`} className="rankings-podium-avatar">
-        <ProfileFrame rank={user.rank} points={user.points || 0} size={`${frameSize}px`}>
+        <ProfileFrame rank={user.rank} points={user.points || 0} size={`${frameSize}px`} showBadge={false} showXpRing={false}>
           <PattyAvatar user={user} size={avatarSize} />
         </ProfileFrame>
       </Link>
@@ -69,11 +69,16 @@ function PodiumCard({ user, rankNum, category }) {
         <p>{user.profession || 'Creator'}</p>
       </div>
 
-      <div className="rankings-podium-score">
-        <strong>
-          <ScoreValue user={user} category={category} size={isFirst ? 'xl' : 'lg'} />
-        </strong>
-        <span>{category === 'earnings' ? 'Total coins' : 'Experience XP'}</span>
+      <div className="rankings-podium-aside">
+        <div className="rankings-podium-score">
+          <strong>
+            <ScoreValue user={user} category={category} size="sm" />
+          </strong>
+          <span>{category === 'earnings' ? 'Coins' : 'XP'}</span>
+        </div>
+        <div className="rankings-podium-rankbadge">
+          <RankBadge rank={user.rank} size="xs" />
+        </div>
       </div>
     </MotionDiv>
   );
@@ -125,31 +130,39 @@ export default function RankingsHub() {
               <span>Community Hall</span>
             </div>
             <h1>Rankings of community</h1>
-            <p>ดูอันดับครีเอเตอร์ที่โดดเด่นจากคะแนน XP และ Coin flow ในระบบ PattayaPal</p>
+            <p>Top creators ranked by XP and coin earnings.</p>
           </MotionDiv>
 
-          <div className="rankings-tabs" role="tablist" aria-label="Ranking category">
-            {[
-              { id: 'points', label: 'XP', icon: <FiAward /> },
-              { id: 'earnings', label: 'Coins', icon: <CoinIcon size={16} /> }
-            ].map(tab => (
-              <button
-                key={tab.id}
-                type="button"
-                className={category === tab.id ? 'is-active' : ''}
-                onClick={() => setCategory(tab.id)}
-              >
-                {tab.icon}
-                <span>{tab.label}</span>
-              </button>
-            ))}
+          <div className="rankings-hero-actions">
+            <div className="rankings-tabs" role="tablist" aria-label="Ranking category">
+              {[
+                { id: 'points', label: 'XP', icon: <FiAward /> },
+                { id: 'earnings', label: 'Coins', icon: <CoinIcon size={14} /> }
+              ].map(tab => (
+                <button
+                  key={tab.id}
+                  type="button"
+                  className={category === tab.id ? 'is-active' : ''}
+                  onClick={() => setCategory(tab.id)}
+                >
+                  {tab.icon}
+                  <span>{tab.label}</span>
+                </button>
+              ))}
+            </div>
+
+            <Link to="/rankings/roles" className="rankings-role-cta">
+              <FiTarget />
+              <span>By profession</span>
+              <FiArrowRight />
+            </Link>
           </div>
         </header>
 
         <section className="rankings-podium-section" aria-label="Top ranking creators">
           <AnimatePresence mode="wait">
             {loading ? (
-              <PremiumLoader key="loader" fullScreen={false} text="Loading Rankings..." subtext="กำลังคำนวณอันดับ..." />
+              <PremiumLoader key="loader" fullScreen={false} text="Loading Rankings..." subtext="Calculating rankings..." />
             ) : (
               <MotionDiv
                 key={category}
@@ -170,19 +183,19 @@ export default function RankingsHub() {
         {myData && (
           <MotionDiv
             className="rankings-my-card"
-            initial={{ opacity: 0, y: 12 }}
+            initial={{ opacity: 0, y: 10 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.22, ease: [0.22, 1, 0.36, 1] }}
+            transition={{ duration: 0.2, ease: [0.22, 1, 0.36, 1] }}
           >
             <div className="rankings-my-number">#{myRank}</div>
-            <PattyAvatar user={myData} size={58} border="2px solid var(--accent)" />
+            <PattyAvatar user={myData} size={40} border="1.5px solid var(--accent)" />
             <div className="rankings-my-copy">
               <span>Your current rank</span>
               <strong>{myData.name}</strong>
             </div>
             <div className="rankings-my-score">
-              <strong><ScoreValue user={myData} category={category} size="lg" /></strong>
-              <span>{category === 'earnings' ? 'Total coins' : 'XP score'}</span>
+              <strong><ScoreValue user={myData} category={category} size="md" /></strong>
+              <span>{category === 'earnings' ? 'Coins' : 'XP'}</span>
             </div>
           </MotionDiv>
         )}
@@ -203,40 +216,34 @@ export default function RankingsHub() {
             {theRest.map((user, idx) => (
               <MotionDiv
                 key={user._id}
-                initial={{ opacity: 0, y: 10 }}
+                initial={{ opacity: 0, y: 8 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
-                transition={{ duration: 0.2, delay: Math.min(idx * 0.025, 0.2) }}
+                transition={{ duration: 0.18, delay: Math.min(idx * 0.02, 0.16) }}
               >
                 <Link to={`/profile/${user._id}`} className="rankings-row">
                   <div className="rankings-row-number">#{idx + 4}</div>
-                  <ProfileFrame rank={user.rank} points={user.points || 0} size="56px" showBadge={false} showXpRing={false}>
-                    <PattyAvatar user={user} size={46} />
+                  <ProfileFrame rank={user.rank} points={user.points || 0} size="40px" showBadge={false} showXpRing={false}>
+                    <PattyAvatar user={user} size={34} />
                   </ProfileFrame>
                   <div className="rankings-row-copy">
-                    <div>
-                      <strong>{user.name}</strong>
-                      <RankBadge rank={user.rank} size="xs" />
-                    </div>
+                    <strong>{user.name}</strong>
                     <span>{user.profession || 'Creator'}</span>
                   </div>
-                  <div className="rankings-row-score">
-                    <strong><ScoreValue user={user} category={category} size="md" /></strong>
-                    <span>{category === 'earnings' ? 'Earned' : 'XP'}</span>
+                  <div className="rankings-row-aside">
+                    <div className="rankings-row-score">
+                      <strong><ScoreValue user={user} category={category} size="sm" /></strong>
+                      <span>{category === 'earnings' ? 'Coins' : 'XP'}</span>
+                    </div>
+                    <div className="rankings-row-rankbadge">
+                      <RankBadge rank={user.rank} size="xs" />
+                    </div>
                   </div>
                 </Link>
               </MotionDiv>
             ))}
           </div>
         </section>
-
-        <div className="rankings-role-cta-wrap">
-          <Link to="/rankings/roles" className="rankings-role-cta">
-            <FiTarget />
-            <span>View by profession</span>
-            <FiArrowRight />
-          </Link>
-        </div>
       </section>
     </main>
   );

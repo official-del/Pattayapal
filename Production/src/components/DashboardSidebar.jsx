@@ -3,7 +3,7 @@ import { useContext, useState, useEffect } from 'react';
 import { AuthContext } from '../context/AuthContext';
 import { motion, AnimatePresence } from 'framer-motion';
 import {
-  FiHome, FiGrid, FiPackage, FiBriefcase, FiUser, FiArrowLeft, FiMessageCircle, FiSettings, FiZap, FiDollarSign, FiActivity, FiBell, FiSearch, FiGift, FiCalendar
+  FiHome, FiGrid, FiPackage, FiBriefcase, FiUser, FiArrowLeft, FiMessageCircle, FiSettings, FiZap, FiDollarSign, FiActivity, FiBell, FiSearch, FiGift, FiCalendar, FiX
 } from 'react-icons/fi';
 import { CoinIcon } from './CoinIcon';
 
@@ -55,7 +55,7 @@ function DashboardSidebar({ show, onClose }) {
 
   return (
     <aside style={{
-      width: '320px',
+      width: '236px',
       maxWidth: 'calc(100vw - 24px)',
       background: '#050505',
       height: '100dvh',
@@ -63,8 +63,8 @@ function DashboardSidebar({ show, onClose }) {
       position: 'fixed',
       left: 0,
       top: 0,
-      borderRight: '1px solid rgba(255,255,255,0.03)',
-      padding: '50px 30px',
+      borderRight: '1px solid rgba(255,255,255,0.08)',
+      padding: '18px 14px',
       zIndex: isNavbarOpen ? 1 : 1000,
       opacity: isNavbarOpen ? 0 : 1,
       pointerEvents: isNavbarOpen ? 'none' : 'auto',
@@ -73,104 +73,87 @@ function DashboardSidebar({ show, onClose }) {
       boxSizing: 'border-box',
       overflow: 'hidden',
       transform: show ? 'translateX(0)' : 'translateX(-100%)',
-      transition: 'transform 0.4s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.3s, z-index 0.3s',
-      backgroundColor: '#000'
+      transition: 'transform 0.3s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.2s, z-index 0.2s',
+      backgroundColor: '#050505'
     }} className="dashboard-sidebar">
 
-      {/* Mobile Close Button */}
-      <button
-        onClick={onClose}
-        style={{
-          position: 'absolute', top: '20px', right: '20px',
-          width: '44px', height: '44px', alignItems: 'center', justifyContent: 'center',
-          background: 'rgba(255,255,255,0.04)', border: '1px solid rgba(255,255,255,0.08)',
-          borderRadius: '12px', color: '#fff', fontSize: '1.5rem',
-          cursor: 'pointer', display: 'none'
-        }}
-        className="sidebar-mobile-close"
-      >
-        ✕
-      </button>
-      <div style={{ marginBottom: '60px' }}>
-        <Link to="/" style={{
-          color: '#333',
-          textDecoration: 'none',
+      <div style={{ marginBottom: '16px' }}>
+        <div style={{
           display: 'flex',
           alignItems: 'center',
-          gap: '10px',
-          fontSize: '0.75rem',
-          fontWeight: '700',
-          letterSpacing: '2px',
-          marginBottom: '30px'
+          justifyContent: 'space-between',
+          gap: '8px',
+          marginBottom: '12px'
         }}>
-          <FiArrowLeft /> Return to Home
-        </Link>
+          <Link to="/" style={{
+            color: 'rgba(255,255,255,0.68)',
+            textDecoration: 'none',
+            display: 'inline-flex',
+            alignItems: 'center',
+            gap: '7px',
+            fontSize: '0.75rem',
+            fontWeight: '600',
+            letterSpacing: '0.02em'
+          }}>
+            <FiArrowLeft size={14} /> Return to Home
+          </Link>
+
+          <button
+            type="button"
+            onClick={onClose}
+            style={{
+              width: '34px', height: '34px', flexShrink: 0,
+              alignItems: 'center', justifyContent: 'center',
+              background: 'rgba(255,255,255,0.06)', border: '1px solid rgba(255,255,255,0.16)',
+              borderRadius: '8px', color: '#fff',
+              cursor: 'pointer', display: 'none'
+            }}
+            className="sidebar-mobile-close"
+            aria-label="Close workspace menu"
+          >
+            <FiX size={18} />
+          </button>
+        </div>
+
         <h1 style={{
-          fontSize: '1.8rem',
-          fontWeight: '700',
+          fontSize: '1.125rem',
+          fontWeight: '800',
           color: '#fff',
-          letterSpacing: '-1px',
-          lineHeight: 1
+          letterSpacing: '0',
+          lineHeight: 1.15,
+          margin: 0
         }}>
-          {isAdmin ? 'ADMIN' : (isFreelancer ? 'WORKSPACE' : 'MY')} <br />
-          <span style={{ color: 'var(--accent)', filter: 'drop-shadow(0 0 10px var(--accent-glow))' }}>
+          {isAdmin ? 'ADMIN' : (isFreelancer ? 'WORKSPACE' : 'MY')}{' '}
+          <span style={{ color: 'var(--accent)' }}>
             {isAdmin ? 'CONTROL' : (isFreelancer ? 'CENTER' : 'DASHBOARD')}
           </span>
         </h1>
       </div>
 
-      {/* 👤 User Identity (Clickable) */}
-      <div style={{ marginBottom: '40px' }}>
-        <Link 
-          to={`/profile/${userInfo?._id || userInfo?.id}`} 
-          style={{ 
-            display: 'flex', alignItems: 'center', gap: '15px', padding: '15px', 
-            background: 'rgba(255,255,255,0.02)', borderRadius: '20px', textDecoration: 'none',
-            border: '1px solid rgba(255,255,255,0.03)'
-          }}
-          onClick={() => { if (window.innerWidth < 1024) onClose(); }}
-        >
-          <div style={{ 
-            width: '45px', height: '45px', borderRadius: '12px', overflow: 'hidden', 
-            border: '2px solid var(--accent)', flexShrink: 0 
-          }}>
-            <img 
-              src={userInfo?.profileImage?.url ? (userInfo.profileImage.url.startsWith('http') ? userInfo.profileImage.url : `https://storage.googleapis.com/pattayapal-storage/${userInfo.profileImage.url}`) : 'https://via.placeholder.com/100'} 
-              alt="" 
-              style={{ width: '100%', height: '100%', objectFit: 'cover' }}
-            />
-          </div>
-          <div style={{ overflow: 'hidden' }}>
-            <div style={{ color: '#fff', fontWeight: '700', fontSize: '0.85rem', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>{userInfo?.name}</div>
-            <div style={{ color: 'var(--accent)', fontSize: '0.6rem', fontWeight: '800', textTransform: 'uppercase' }}>{userInfo?.role}</div>
-          </div>
-        </Link>
-      </div>
-
-      <nav style={{ flex: 1, overflowY: 'auto', overscrollBehavior: 'contain', paddingRight: '15px' }} className="sidebar-nav-scroll">
+      <nav style={{ flex: 1, overflowY: 'auto', overscrollBehavior: 'contain', paddingRight: '4px' }} className="sidebar-nav-scroll">
         <ul style={{ listStyle: 'none', padding: 0, margin: 0 }}>
           {menuItems.map((item) => (
-            <li key={item.name} style={{ marginBottom: '10px' }}>
+            <li key={item.name} style={{ marginBottom: '4px' }}>
               <Link
                 to={item.href}
                 onClick={() => { if (window.innerWidth < 1024) onClose(); }}
                 style={{
                   display: 'flex',
                   alignItems: 'center',
-                  gap: '15px',
-                  padding: '16px 20px',
-                  minHeight: '48px',
-                  borderRadius: '20px',
-                  color: isActive(item.href) ? '#fff' : '#444',
+                  gap: '10px',
+                  padding: '8px 10px',
+                  minHeight: '38px',
+                  borderRadius: '8px',
+                  color: isActive(item.href) ? '#fff' : 'rgba(255,255,255,0.68)',
                   textDecoration: 'none',
-                  fontSize: '0.95rem',
-                  fontWeight: '700',
-                  background: isActive(item.href) ? 'rgba(255, 87, 51, 0.05)' : 'transparent',
-                  border: `1px solid ${isActive(item.href) ? 'rgba(255, 87, 51, 0.1)' : 'transparent'}`,
-                  transition: '0.3s'
+                  fontSize: '0.84rem',
+                  fontWeight: isActive(item.href) ? '700' : '500',
+                  background: isActive(item.href) ? 'rgba(255, 87, 51, 0.12)' : 'transparent',
+                  border: `1px solid ${isActive(item.href) ? 'rgba(255, 87, 51, 0.34)' : 'transparent'}`,
+                  transition: 'background-color 0.16s ease, border-color 0.16s ease, color 0.16s ease'
                 }}
               >
-                <span style={{ fontSize: '1.2rem', color: isActive(item.href) ? 'var(--accent)' : 'inherit' }}>{item.icon}</span>
+                <span style={{ fontSize: '1rem', display: 'inline-flex', color: isActive(item.href) ? 'var(--accent)' : 'inherit' }}>{item.icon}</span>
                 {item.name}
               </Link>
             </li>
@@ -182,28 +165,28 @@ function DashboardSidebar({ show, onClose }) {
       <style>{`
         @media (max-width: 1024px) {
           .dashboard-sidebar {
-            width: min(320px, calc(100vw - 24px)) !important;
-            padding: calc(42px + env(safe-area-inset-top, 0px)) 18px calc(22px + env(safe-area-inset-bottom, 0px)) !important;
-            z-index: 1002 !important;
+            width: min(272px, calc(100vw - 24px)) !important;
+            padding: calc(16px + env(safe-area-inset-top, 0px)) 14px calc(18px + env(safe-area-inset-bottom, 0px)) !important;
+            z-index: 9200 !important;
           }
           .sidebar-mobile-close { display: inline-flex !important; }
         }
 
         @media (max-width: 380px) {
           .dashboard-sidebar {
-            width: min(300px, calc(100vw - 16px)) !important;
-            padding-left: 14px !important;
-            padding-right: 14px !important;
+            width: min(260px, calc(100vw - 16px)) !important;
+            padding-left: 12px !important;
+            padding-right: 12px !important;
           }
         }
 
         @media (max-height: 620px) and (max-width: 1024px) {
           .dashboard-sidebar {
-            padding-top: calc(22px + env(safe-area-inset-top, 0px)) !important;
+            padding-top: calc(14px + env(safe-area-inset-top, 0px)) !important;
           }
 
           .dashboard-sidebar > div:first-of-type {
-            margin-bottom: 24px !important;
+            margin-bottom: 12px !important;
           }
         }
         @media (min-width: 1025px) {

@@ -82,7 +82,7 @@ const Leaderboard = () => {
         {/* Leaderboard Table */}
         <div style={{ background: '#0a0a0a', borderRadius: '30px', border: '1px solid #1a1a1a', overflow: 'hidden' }}>
           {loading ? (
-            <PremiumLoader fullScreen={false} text="Loading Rankings..." subtext="กำลังโหลดอันดับ..." />
+            <PremiumLoader fullScreen={false} text="Loading Rankings..." subtext="Loading creator rankings..." />
           ) : (
             <div style={{ overflowX: 'auto' }}>
               <table style={{ width: '100%', borderCollapse: 'collapse' }}>

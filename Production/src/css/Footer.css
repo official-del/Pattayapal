@@ -326,4 +326,36 @@
   }
 }
 
+@media (max-width: 420px) {
+  .pp-footer-shell {
+    padding: 48px 12px 22px;
+  }
+
+  .pp-footer-top {
+    top: 14px;
+    right: 12px;
+    width: 38px;
+    height: 38px;
+  }
+
+  .pp-footer-logo img {
+    width: 38px;
+    height: 38px;
+  }
+
+  .pp-footer-logo > span {
+    font-size: clamp(1.2rem, 5.2vw, 1.45rem);
+  }
+
+  .pp-footer-brand p,
+  .pp-footer-status p {
+    font-size: 0.8125rem;
+  }
+
+  .pp-footer-action {
+    min-height: 54px;
+    padding: 8px 10px;
+  }
+}
+
 

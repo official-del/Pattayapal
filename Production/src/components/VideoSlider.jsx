@@ -66,7 +66,7 @@ function VideoSlider() {
     }, [slides.length]);
 
     if (loading) return (
-        <PremiumLoader text="Loading Showcase..." subtext="กำลังโหลดวิดีโอ..." />
+        <PremiumLoader text="Loading Showcase..." subtext="Loading featured videos..." />
     );
     if (slides.length === 0) return null;
 

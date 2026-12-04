@@ -272,34 +272,20 @@ function RightSidebar() {
               const isRank1 = rank === 1;
               return (
                 <div key={freelancer._id || index} className={`home-ranking-card ${isRank1 ? 'is-rank-one' : ''}`}>
-                  <div style={{ position: 'relative', display: 'flex', flexDirection: 'column', alignItems: 'center' }}>
-                    <div className="home-ranking-number" style={{
-                      position: 'absolute', top: '-15px', zIndex: 10,
-                      width: '30px', height: '30px', borderRadius: '50%',
-                      background: isRank1 ? 'var(--accent)' : '#666',
-                      color: '#fff', fontWeight: '900', fontSize: '1rem',
-                      display: 'flex', alignItems: 'center', justifyContent: 'center',
-                      boxShadow: '0 5px 15px rgba(0,0,0,0.5)', border: '2px solid #000'
-                    }}>
+                  <div className="home-ranking-avatar-wrap">
+                    <div className={`home-ranking-number ${isRank1 ? 'is-rank-one' : ''}`}>
                       {rank}
                     </div>
                     <div
                       onClick={() => navigate(`/profile/${freelancer._id}`)}
                       className="home-ranking-avatar"
-                      style={{
-                        width: isRank1 ? '120px' : '90px', height: isRank1 ? '120px' : '90px',
-                        borderRadius: '50%', background: '#111',
-                        border: isRank1 ? '3px solid #ffd700' : '2px solid #555',
-                        boxShadow: isRank1 ? '0 0 30px rgba(255, 215, 0, 0.4)' : '0 0 15px rgba(255,255,255,0.1)',
-                        overflow: 'hidden', display: 'flex', alignItems: 'center', justifyContent: 'center', padding: '4px', cursor: 'pointer'
-                      }}
                     >
-                      <div style={{ width: '100%', height: '100%', borderRadius: '50%', overflow: 'hidden', background: '#222' }}>
+                      <div className="home-ranking-avatar-inner">
                         {freelancer.profileImage?.url ? (
-                          <OptimizedImage src={freelancer.profileImage.url} alt={freelancer.name} style={{ width: '100%', height: '100%' }} />
+                          <OptimizedImage src={freelancer.profileImage.url} alt={freelancer.name} style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
                         ) : (
-                          <div style={{ width: '100%', height: '100%', display: 'flex', alignItems: 'center', justifyContent: 'center', color: '#666' }}>
-                            <FiUsers size={30} />
+                          <div className="home-ranking-avatar-fallback">
+                            <FiUsers size={18} />
                           </div>
                         )}
                       </div>
@@ -420,19 +406,21 @@ function CenterFeed({ user }) {
   return (
     <div className="home-feed-column">
       
-      <div style={{ display: 'flex', flexDirection: 'column', gap: '8px' }}>
+      <div className="home-feed-stack">
         {userId && <CreatePostBox onPostCreated={handlePostCreated} />}
         
         {loading ? (
         <PremiumLoader fullScreen={false} size="small" text="Loading Feed..." />
       ) : fetchError ? (
-        <div style={{ textAlign: 'center', padding: '60px 20px', background: 'rgba(255,0,0,0.05)', borderRadius: '20px' }}>
-          <FiAlertTriangle size={40} color="var(--accent)" style={{ marginBottom: '16px' }} />
-          <p style={{ color: '#fff', fontWeight: '700' }}>ไม่สามารถเชื่อมต่อข้อมูล Feed ได้ในขณะนี้</p>
-          <button onClick={loadPosts} style={{ marginTop: '16px', padding: '12px 30px', background: 'var(--accent)', color: '#fff', border: 'none', borderRadius: '15px', fontWeight: '800', cursor: 'pointer' }}>RETRY CONNECTION</button>
+        <div className="home-feed-error">
+          <FiAlertTriangle size={28} color="var(--accent)" />
+          <p>ไม่สามารถเชื่อมต่อข้อมูล Feed ได้ในขณะนี้</p>
+          <button type="button" onClick={loadPosts} className="pp-button is-primary home-feed-retry">
+            ลองเชื่อมต่อใหม่
+          </button>
         </div>
       ) : (
-        <MotionDiv variants={containerVariants} initial="hidden" animate="show" style={{ display: 'flex', flexDirection: 'column', gap: '20px' }}>
+        <MotionDiv variants={containerVariants} initial="hidden" animate="show" className="home-feed-list">
           <AnimatePresence mode="popLayout">
             {filteredPosts.map(post => (
               <MotionDiv layout key={post._id} variants={itemVariants} style={{ willChange: 'transform, opacity' }}>
@@ -598,8 +586,8 @@ function Home() {
   }, []);
 
   return (
-    <>
-      <div className="home-page">
+    <div className={activeToken ? 'home-shell has-navbar' : 'home-shell is-guest'}>
+      <div className={activeToken ? 'home-page has-navbar' : 'home-page is-guest'}>
         {!activeToken && <GuestAuthBar />}
         
         <div className="home-main-container">
@@ -609,7 +597,7 @@ function Home() {
         </div>
       </div>
       <Footer />
-    </>
+    </div>
   );
 }
 

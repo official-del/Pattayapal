@@ -50,7 +50,7 @@ function DashboardOverview() {
   }, []);
 
   if (loading) return (
-    <PremiumLoader text="Syncing Data..." subtext="กำลังดึงข้อมูลแดชบอร์ด..." />
+    <PremiumLoader text="Syncing Data..." subtext="Loading your dashboard..." />
   );
 
   const isFreelancer = summary?.profession && summary.profession !== 'General';
@@ -58,11 +58,11 @@ function DashboardOverview() {
 
   const statCards = isClient ? [
     { label: 'ACTIVE JOBS', value: summary?.jobsPostedCount || 0, icon: <FiPackage />, color: '#ff5733' },
-    { label: 'COIN BALANCE', value: summary?.coinBalance || 0, isCoin: true, icon: <CoinIcon size={28} />, color: '#f59e0b' },
+    { label: 'COIN BALANCE', value: summary?.coinBalance || 0, isCoin: true, icon: <CoinIcon size={18} />, color: '#f59e0b' },
     { label: 'ACTIVE HIRES', value: summary?.activeHiresCount || 0, icon: <FiUsers />, color: '#6366f1' },
-    { label: 'TOTAL BUDGET', value: summary?.totalBudgetSpent || 0, isCoin: true, icon: <CoinIcon size={28} />, color: '#22c55e' },
+    { label: 'TOTAL BUDGET', value: summary?.totalBudgetSpent || 0, isCoin: true, icon: <CoinIcon size={18} />, color: '#22c55e' },
   ] : [
-    { label: 'COIN BALANCE', value: summary?.coinBalance || 0, isCoin: true, icon: <CoinIcon size={28} />, color: '#f59e0b' },
+    { label: 'COIN BALANCE', value: summary?.coinBalance || 0, isCoin: true, icon: <CoinIcon size={18} />, color: '#f59e0b' },
     { label: 'GAS ENERGY', value: summary?.gasBalance ?? summary?.gas ?? 0, isGas: true, icon: <FiZap />, color: '#10b981' },
     { label: 'PORTFOLIO', value: summary?.totalWorks || 0, icon: <FiPackage />, color: '#ff5733' },
     { label: 'REACH', value: summary?.totalViews || 0, icon: <FiEye />, color: '#6366f1' },
@@ -73,29 +73,31 @@ function DashboardOverview() {
 
   const containerVariants = {
     hidden: { opacity: 0 },
-    show: { opacity: 1, transition: { staggerChildren: 0.1 } }
+    show: { opacity: 1, transition: { staggerChildren: 0.05 } }
   };
 
   const itemVariants = {
-    hidden: { y: 20, opacity: 0 },
-    show: { y: 0, opacity: 1 }
+    hidden: { y: 10, opacity: 0 },
+    show: { y: 0, opacity: 1, transition: { duration: 0.22, ease: [0.16, 1, 0.3, 1] } }
   };
 
   return (
     <motion.div variants={containerVariants} initial="hidden" animate="show" className="dashboard-overview-container">
 
-      {/* 🌌 Header & Rank Progress */}
-      <div className="db-header-row">
+      {/* Header & Rank Progress */}
+      <div className={`db-header-row ${isClient ? 'is-client' : ''}`}>
         <motion.header variants={itemVariants} className="db-header">
-          <h1 className="db-title">
-            DASHBOARD <span className="db-accent-text">/ {isClient ? 'CLIENT' : 'CREATOR'}</span>
-          </h1>
-          <p className="db-subtitle">Freshly Updated</p>
+          <div className="db-header-copy">
+            <h1 className="db-title">
+              Dashboard <span className="db-accent-text">/ {isClient ? 'Client' : 'Creator'}</span>
+            </h1>
+            <p className="db-subtitle">Live Overview</p>
+          </div>
         </motion.header>
 
         {!isClient && rankProgress && (
           <motion.div variants={itemVariants} className="rank-progress-card stat-card">
-            <RankBadge rank={rankProgress.currentRank} size="xl" showName={false} />
+            <RankBadge rank={rankProgress.currentRank} size="md" showName={false} />
             <div className="rank-details">
               <div className="rank-header">
                 <span className="rank-label">EXPERIENCE LEVEL</span>
@@ -105,26 +107,26 @@ function DashboardOverview() {
                 <motion.div
                   initial={{ width: 0 }}
                   animate={{ width: `${rankProgress.progress}%` }}
-                  transition={{ duration: 1.5, ease: "circOut" }}
+                  transition={{ duration: 0.9, ease: "circOut" }}
                   className="rank-bar-fill"
                 />
               </div>
               <div className="rank-footer">
                 <span>{rankProgress.currentPoints.toLocaleString()} PTS</span>
-                <span>Next Milestone: {rankProgress.nextRank}</span>
+                <span>Next: {rankProgress.nextRank}</span>
               </div>
             </div>
           </motion.div>
         )}
       </div>
 
-      {/* ⚡ Stats Grid */}
-      <div className="db-stats-grid">
+      {/* Compact Stats Strip */}
+      <div className={`db-stats-grid ${isClient ? 'is-client' : ''}`}>
         {statCards.map((card) => (
           <motion.div
             key={card.label}
             variants={itemVariants}
-            whileHover={{ y: -5 }}
+            whileHover={{ y: -2 }}
             className="stat-card"
           >
             <div className="stat-icon-box" style={{ background: `${card.color}15`, color: card.color }}>
@@ -132,11 +134,11 @@ function DashboardOverview() {
             </div>
             <div className="stat-content">
               <span className="stat-label">
-                {card.isGas && (summary?.gasBalance ?? summary?.gas ?? 100) <= 20 ? '⚠️ CRITICAL GAS' : card.label}
+                {card.isGas && (summary?.gasBalance ?? summary?.gas ?? 100) <= 20 ? 'CRITICAL GAS' : card.label}
               </span>
               <div className="stat-value-group">
                 <span className="stat-value" style={{ color: card.isGas && (summary?.gasBalance ?? summary?.gas ?? 100) <= 20 ? '#ef4444' : 'inherit' }}>
-                  {card.isCoin ? <CoinBadge amount={card.value} size="xl" /> : (card.isGas ? `${card.value}%` : card.value)}
+                  {card.isCoin ? <CoinBadge amount={card.value} size="md" showIcon={false} color="#fff" /> : (card.isGas ? `${card.value}%` : card.value)}
                 </span>
               </div>
             </div>
@@ -144,17 +146,17 @@ function DashboardOverview() {
         ))}
       </div>
 
-      {/* 📈 Analytics Section */}
+      {/* Analytics Section */}
       {!isClient && (
         <div className="db-charts-row">
           <motion.div variants={itemVariants} className="chart-container">
             <div className="chart-header">
               <h3 className="chart-title">
-                <FiBarChart2 className="chart-icon-main" /> ENGAGEMENT TREND (7D)
+                <FiBarChart2 className="chart-icon-main" /> Engagement Trend (7D)
               </h3>
             </div>
             <div className="chart-wrapper">
-              <ResponsiveContainer width="100%" height={350}>
+              <ResponsiveContainer width="100%" height={210}>
                 <AreaChart data={viewData}>
                   <defs>
                     <linearGradient id="colorViews" x1="0" y1="0" x2="0" y2="1">
@@ -162,29 +164,31 @@ function DashboardOverview() {
                       <stop offset="95%" stopColor="var(--p-accent)" stopOpacity={0} />
                     </linearGradient>
                   </defs>
-                  <CartesianGrid strokeDasharray="3 3" stroke="rgba(255,255,255,0.05)" vertical={false} />
-                  <XAxis dataKey="name" stroke="rgba(255,255,255,0.28)" tick={{ fill: 'rgba(255,255,255,0.42)', fontSize: 10, fontWeight: 800 }} axisLine={false} tickLine={false} />
-                  <YAxis stroke="rgba(255,255,255,0.28)" tick={{ fill: 'rgba(255,255,255,0.42)', fontSize: 10, fontWeight: 800 }} axisLine={false} tickLine={false} />
+                  <CartesianGrid strokeDasharray="3 3" stroke="rgba(255,255,255,0.06)" vertical={false} />
+                  <XAxis dataKey="name" stroke="rgba(255,255,255,0.28)" tick={{ fill: 'rgba(255,255,255,0.52)', fontSize: 10, fontWeight: 700 }} axisLine={false} tickLine={false} />
+                  <YAxis stroke="rgba(255,255,255,0.28)" tick={{ fill: 'rgba(255,255,255,0.52)', fontSize: 10, fontWeight: 700 }} axisLine={false} tickLine={false} width={32} />
                   <RechartsTooltip
-                    contentStyle={{ background: '#0a0a0a', border: '1px solid rgba(255,87,51,0.28)', borderRadius: '8px' }}
+                    contentStyle={{ background: '#0a0a0a', border: '1px solid rgba(255,87,51,0.28)', borderRadius: '8px', fontSize: '12px' }}
                     itemStyle={{ color: '#fff', fontWeight: 'bold' }}
                   />
-                  <Area type="monotone" dataKey="views" stroke="var(--p-accent)" strokeWidth={4} fillOpacity={1} fill="url(#colorViews)" />
+                  <Area type="monotone" dataKey="views" stroke="var(--p-accent)" strokeWidth={2.5} fillOpacity={1} fill="url(#colorViews)" />
                 </AreaChart>
               </ResponsiveContainer>
             </div>
           </motion.div>
 
           <motion.div variants={itemVariants} className="chart-container pie-chart-section">
-            <span className="p-group-label-small">ภาพรวม / OVERVIEW</span>
+            <div className="chart-header">
+              <h3 className="chart-title">Platform Overview</h3>
+            </div>
             <div className="pie-wrapper">
-              <ResponsiveContainer width="100%" height={250}>
+              <ResponsiveContainer width="100%" height={155}>
                 <PieChart>
                   <Pie
                     data={platformData}
-                    innerRadius={70}
-                    outerRadius={100}
-                    paddingAngle={8}
+                    innerRadius={42}
+                    outerRadius={64}
+                    paddingAngle={5}
                     dataKey="value"
                     stroke="none"
                   >
@@ -193,7 +197,7 @@ function DashboardOverview() {
                     ))}
                   </Pie>
                   <RechartsTooltip
-                    contentStyle={{ background: '#0a0a0a', border: '1px solid rgba(255,87,51,0.28)', borderRadius: '8px' }}
+                    contentStyle={{ background: '#0a0a0a', border: '1px solid rgba(255,87,51,0.28)', borderRadius: '8px', fontSize: '12px' }}
                   />
                 </PieChart>
               </ResponsiveContainer>
@@ -202,7 +206,7 @@ function DashboardOverview() {
               {platformData.map((entry, index) => (
                 <div key={entry.name} className="legend-item">
                   <div className="legend-dot" style={{ background: COLORS[index] }}></div>
-                  {entry.name.toUpperCase()}
+                  <span className="legend-name">{entry.name.toUpperCase()}</span>
                 </div>
               ))}
             </div>

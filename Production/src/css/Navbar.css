@@ -620,7 +620,7 @@
 }
 
 @media (max-width: 1180px) {
-  body {
+  body:has(.mobile-top-nav) {
     padding-top: calc(65px + env(safe-area-inset-top, 0px));
   }
 }
@@ -747,6 +747,10 @@
 }
 
 @media (max-width: 370px) {
+  body:has(.mobile-top-nav) {
+    padding-top: calc(60px + env(safe-area-inset-top, 0px));
+  }
+
   .mobile-top-nav {
     min-height: calc(60px + env(safe-area-inset-top, 0px));
     height: calc(60px + env(safe-area-inset-top, 0px));

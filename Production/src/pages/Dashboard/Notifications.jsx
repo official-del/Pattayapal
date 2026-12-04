@@ -177,23 +177,23 @@ function Notifications() {
   const readCount = notifications.length - unreadCount;
 
   return (
-    <motion.main initial={{ opacity: 0, y: 14 }} animate={{ opacity: 1, y: 0 }} className="notifications-container">
+    <motion.main initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.2, ease: [0.22, 1, 0.36, 1] }} className="notifications-container">
       <header className="nt-header">
         <div className="nt-title-group">
-          <div className="nt-kicker"><FiZap size={16} /><span>Signal Center</span></div>
+          <div className="nt-kicker"><FiZap size={13} /><span>Signal Center</span></div>
           <h1>Notifications</h1>
-          <p>{unreadCount > 0 ? `${unreadCount} unread updates need your attention.` : 'All updates are read. Your creator hub is clear.'}</p>
+          <p>{unreadCount > 0 ? `${unreadCount} unread updates need your attention.` : 'All caught up. Your creator inbox is clear.'}</p>
         </div>
 
         <div className="nt-action-group">
           {unreadCount > 0 && (
             <button type="button" onClick={handleMarkAllRead} className="nt-primary-btn">
-              <FiCheckCircle size={16} /> Mark all read
+              <FiCheckCircle size={14} /> Mark all read
             </button>
           )}
           {notifications.length > 0 && (
             <button type="button" onClick={handleDeleteAll} className="nt-secondary-btn is-danger">
-              <FiTrash2 size={16} /> Clear all
+              <FiTrash2 size={14} /> Clear all
             </button>
           )}
         </div>
@@ -209,7 +209,7 @@ function Notifications() {
       <section className="nt-board">
         <div className="nt-board-header">
           <div>
-            <div className="nt-kicker"><FiBell size={15} /><span>Inbox Board</span></div>
+            <div className="nt-kicker"><FiBell size={13} /><span>Inbox Board</span></div>
             <h2>Activity feed</h2>
           </div>
           <span>{filtered.length} showing</span>
@@ -242,9 +242,9 @@ function Notifications() {
           </div>
         ) : filtered.length === 0 ? (
           <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} className="nt-empty-state">
-            <FiBell size={34} />
+            <FiBell size={24} />
             <h2>No notifications here</h2>
-            <p>This filter is clear. New updates will appear here when clients, jobs, payments, or system events arrive.</p>
+            <p>This filter is clear. New updates for jobs, payments, or system events will appear here.</p>
           </motion.div>
         ) : (
           <div className="nt-list">
@@ -254,10 +254,10 @@ function Notifications() {
                 return (
                   <motion.article
                     key={notif._id}
-                    initial={{ opacity: 0, y: 12 }}
+                    initial={{ opacity: 0, y: 8 }}
                     animate={{ opacity: 1, y: 0 }}
-                    exit={{ opacity: 0, x: 24, scale: 0.96 }}
-                    transition={{ delay: index * 0.025, duration: 0.2, ease: [0.22, 1, 0.36, 1] }}
+                    exit={{ opacity: 0, x: 18, scale: 0.97 }}
+                    transition={{ delay: Math.min(index * 0.02, 0.14), duration: 0.18, ease: [0.22, 1, 0.36, 1] }}
                     className={`nt-card ${!notif.isRead ? 'unread' : ''}`}
                     onClick={() => handleNotificationClick(notif)}
                   >
@@ -273,19 +273,19 @@ function Notifications() {
                       <div className="nt-card-top">
                         <span className={`nt-type-tag ${typeStyle.tone}`}>{typeStyle.label}</span>
                         {!notif.isRead && <em>New</em>}
+                        <span className="nt-time">{formatTime(notif.createdAt)}</span>
                       </div>
                       <p className="nt-text">{notif.text || 'You have a new update.'}</p>
-                      <span className="nt-time">{formatTime(notif.createdAt)}</span>
                     </div>
 
                     <div className="nt-actions">
                       {!notif.isRead && (
-                        <button type="button" className="nt-btn nt-btn-check" onClick={(e) => handleMarkOne(e, notif._id)} title="Mark as read">
-                          <FiCheck size={15} />
+                        <button type="button" className="nt-btn nt-btn-check" onClick={(e) => handleMarkOne(e, notif._id)} title="Mark as read" aria-label="Mark as read">
+                          <FiCheck size={14} />
                         </button>
                       )}
-                      <button type="button" className="nt-btn nt-btn-delete" onClick={(e) => handleDelete(e, notif._id)} title="Delete">
-                        <FiTrash2 size={15} />
+                      <button type="button" className="nt-btn nt-btn-delete" onClick={(e) => handleDelete(e, notif._id)} title="Delete" aria-label="Delete notification">
+                        <FiTrash2 size={14} />
                       </button>
                     </div>
                   </motion.article>

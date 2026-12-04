@@ -106,32 +106,29 @@ function Works() {
 
   const containerVariants = {
     hidden: { opacity: 0 },
-    show: { opacity: 1, transition: { staggerChildren: 0.06 } }
+    show: { opacity: 1, transition: { staggerChildren: 0.03 } }
   };
 
   const itemVariants = {
-    hidden: { opacity: 0, y: 24 },
-    show: { opacity: 1, y: 0, transition: { duration: 0.34, ease: [0.23, 1, 0.32, 1] } }
+    hidden: { opacity: 0, y: 12 },
+    show: { opacity: 1, y: 0, transition: { duration: 0.22, ease: [0.22, 1, 0.36, 1] } }
   };
 
   return (
     <main className="works-main-container">
       <div className="works-content-wrapper">
         <header className="works-header">
-          <div className="header-badge">
-            <div className="badge-line" />
-            <span className="badge-text">Community Works</span>
-          </div>
-          <div className="header-main">
+          <div className="works-header-copy">
+            <div className="header-badge">
+              <FiBriefcase size={13} />
+              <span className="badge-text">Community Works</span>
+            </div>
             <h1 className="header-title">
               {activeFilter === 'All' ? 'All Projects' : activeFilter}
             </h1>
-            <div className="header-action hide-mobile">
-              <span className="action-text">{filtered.length} Projects</span>
-              <div className="action-circle">
-                <FiBriefcase size={18} />
-              </div>
-            </div>
+          </div>
+          <div className="header-action">
+            <span className="action-text">{filtered.length} projects</span>
           </div>
         </header>
 
@@ -149,7 +146,7 @@ function Works() {
         </nav>
 
         {loading ? (
-          <PremiumLoader text="Loading Creations..." subtext="กำลังโหลดผลงานทั้งหมด..." />
+          <PremiumLoader fullScreen={false} text="Loading Creations..." subtext="Loading portfolio works..." />
         ) : fetchError ? (
           <div className="works-empty">
             <FiAlertTriangle size={42} />

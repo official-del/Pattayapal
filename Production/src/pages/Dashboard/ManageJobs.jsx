@@ -42,23 +42,23 @@ function ProgressChecklist({ currentStage, onUpdate, isInteractive }) {
     <div className="milestones-card">
       <div className="milestones-header">
         <div className="milestones-kicker">
-          <FiActivity size={14} />
-          <span>Timeline / Milestones</span>
+          <FiActivity size={13} />
+          <span>Milestones</span>
         </div>
-        <span className="milestones-percent">{percent}% complete</span>
+        <span className="milestones-percent">{percent}%</span>
+      </div>
+
+      <div className="milestones-bar-track" aria-hidden="true">
+        <motion.div
+          className="milestones-bar-fill"
+          initial={{ width: 0 }}
+          animate={{ width: `${percent}%` }}
+          transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
+        />
       </div>
 
       <div className="job-progress-wrapper">
         <div className="job-progress-container">
-          <div className="progress-line">
-            <motion.div
-              className="progress-line-fill"
-              initial={{ width: 0 }}
-              animate={{ width: `${percent}%` }}
-              transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
-            />
-          </div>
-
           {PROGRESS_STAGES.map((stage, idx) => {
             const isCompleted = idx < currentIndex;
             const isActive = idx === currentIndex;
@@ -71,9 +71,9 @@ function ProgressChecklist({ currentStage, onUpdate, isInteractive }) {
                 onClick={() => isInteractive && onUpdate(stage)}
                 disabled={!isInteractive}
               >
-                <motion.span whileHover={isInteractive ? { scale: 1.08 } : {}} className="progress-dot">
-                  {isCompleted ? <FiCheckCircle size={15} /> : <span />}
-                </motion.span>
+                <span className="progress-dot">
+                  {isCompleted ? <FiCheckCircle size={12} /> : <span />}
+                </span>
                 <span className="progress-label">{STAGE_LABELS[stage] || stage}</span>
               </button>
             );
@@ -170,27 +170,27 @@ function ManageJobs() {
       <header className="mj-header">
         <motion.div
           className="mj-title-group"
-          initial={{ opacity: 0, y: 12 }}
+          initial={{ opacity: 0, y: 10 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.22, ease: [0.22, 1, 0.36, 1] }}
+          transition={{ duration: 0.2, ease: [0.22, 1, 0.36, 1] }}
         >
           <div className="mj-kicker">
-            <FiZap size={16} />
+            <FiZap size={13} />
             <span>Manage Jobs</span>
           </div>
           <h2 className="mj-main-title">Job Command Center</h2>
           <p className="mj-subtitle">
-            Track received and hired projects in one place, with escrow status, milestone progress, and the next action clearly surfaced.
+            Track received and hired projects, escrow status, and milestones.
           </p>
         </motion.div>
 
-        <motion.div className="budget-display" initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }}>
+        <motion.div className="budget-display" initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }}>
           <span className="budget-display-label">Available balance</span>
-          <CoinBadge amount={coinBalance} size="lg" />
+          <CoinBadge amount={coinBalance} size="md" />
         </motion.div>
       </header>
 
-      <motion.div className="mj-tabs" initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }}>
+      <motion.div className="mj-tabs" initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }}>
         {!isGeneral && (
           <button
             type="button"
@@ -221,76 +221,84 @@ function ManageJobs() {
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0, y: -8 }}
             >
-              <div className="mj-empty-icon"><FiBriefcase size={28} /></div>
+              <div className="mj-empty-icon"><FiBriefcase size={20} /></div>
               <h3>No active missions</h3>
-              <p>No projects in this view yet. New jobs will appear here with status, budget, milestones, and the next action to take.</p>
+              <p>New received or hired projects will appear here with budget, escrow status, and milestones.</p>
             </motion.div>
           ) : (
             <motion.div key={activeTab} className="mj-list-stack" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}>
               {jobsToShow.map((job, index) => {
                 const person = activeTab === 'sent' ? job.freelancer : job.employer;
-                const personRole = activeTab === 'sent' ? 'Assigned freelancer' : 'Client commander';
+                const personRole = activeTab === 'sent' ? 'Assigned freelancer' : 'Client';
                 const avatarUrl = person?.profileImage?.url ? getFullUrl(person.profileImage.url) : null;
 
                 return (
                   <motion.article
-                    initial={{ opacity: 0, y: 16 }}
+                    initial={{ opacity: 0, y: 12 }}
                     animate={{ opacity: 1, y: 0 }}
-                    transition={{ delay: index * 0.035, duration: 0.22, ease: [0.22, 1, 0.36, 1] }}
+                    transition={{ delay: Math.min(index * 0.03, 0.15), duration: 0.2, ease: [0.22, 1, 0.36, 1] }}
                     key={job._id}
                     className="job-card"
                   >
-                    <div className="job-main-info">
-                      <div className="mj-meta-row">
-                        <StatusBadge status={job.status} />
-                        <span className="job-id">#{job._id.slice(-8).toUpperCase()}</span>
-                        <span className="job-date"><FiCalendar size={14} /> {new Date(job.createdAt).toLocaleDateString()}</span>
+                    <div className="mj-card-top">
+                      <div className="mj-card-heading">
+                        <div className="mj-meta-row">
+                          <StatusBadge status={job.status} />
+                          <span className="job-id">#{job._id.slice(-6).toUpperCase()}</span>
+                          <span className="job-date"><FiCalendar size={12} /> {new Date(job.createdAt).toLocaleDateString()}</span>
+                        </div>
+                        <h3 className="mj-title">{job.title}</h3>
                       </div>
 
-                      <h3 className="mj-title">{job.title}</h3>
+                      <div className="budget-section">
+                        <span className="budget-label">Budget</span>
+                        <CoinBadge amount={job.budget} size="md" />
+                      </div>
+                    </div>
 
-                      <div className="mj-info-grid">
-                        <div className="info-tile">
-                          <span className="tile-label">Service category</span>
-                          <div className="tile-value">{job.work?.category?.name || 'General Service'}</div>
-                        </div>
-
-                        <div className="info-tile">
-                          <span className="tile-label">Security & escrow</span>
-                          <div className={`payment-status ${job.paymentStatus === 'released' ? 'is-released' : 'is-held'}`}>
-                            <FiShield size={17} />
-                            <span>{job.paymentStatus === 'escrow_held' ? 'Coins held in escrow' : 'Payment released'}</span>
-                          </div>
-                        </div>
+                    <div className="mj-info-grid">
+                      <div className="info-tile">
+                        <span className="tile-label">Category</span>
+                        <div className="tile-value">{job.work?.category?.name || 'General Service'}</div>
                       </div>
 
-                      {job.description && <p className="job-description">{job.description}</p>}
-
-                      {job.location?.address && (
-                        <div className="mj-location-box">
-                          <FiMapPin size={17} />
-                          <span className="location-text">{job.location.address}</span>
-                          {job.location.lat && job.location.lng && (
-                            <a
-                              href={`https://www.google.com/maps?q=${job.location.lat},${job.location.lng}`}
-                              target="_blank"
-                              rel="noreferrer"
-                              className="map-link"
-                            >
-                              Open maps
-                            </a>
-                          )}
+                      <div className="info-tile">
+                        <span className="tile-label">Escrow</span>
+                        <div className={`payment-status ${job.paymentStatus === 'released' ? 'is-released' : 'is-held'}`}>
+                          <FiShield size={13} />
+                          <span>{job.paymentStatus === 'escrow_held' ? 'Coins held in escrow' : 'Payment released'}</span>
                         </div>
-                      )}
+                      </div>
+                    </div>
 
-                      {job.status === 'accepted' && (
-                        <ProgressChecklist
-                          currentStage={job.progressStage}
-                          onUpdate={(val) => handleUpdateProgress(job._id, val)}
-                          isInteractive={activeTab === 'received'}
-                        />
-                      )}
+                    {job.description && <p className="job-description">{job.description}</p>}
 
+                    {job.location?.address && (
+                      <div className="mj-location-box">
+                        <FiMapPin size={14} />
+                        <span className="location-text">{job.location.address}</span>
+                        {job.location.lat && job.location.lng && (
+                          <a
+                            href={`https://www.google.com/maps?q=${job.location.lat},${job.location.lng}`}
+                            target="_blank"
+                            rel="noreferrer"
+                            className="map-link"
+                          >
+                            Maps
+                          </a>
+                        )}
+                      </div>
+                    )}
+
+                    {job.status === 'accepted' && (
+                      <ProgressChecklist
+                        currentStage={job.progressStage}
+                        onUpdate={(val) => handleUpdateProgress(job._id, val)}
+                        isInteractive={activeTab === 'received'}
+                      />
+                    )}
+
+                    <footer className="mj-card-footer">
                       <div className="user-info-row">
                         <div className="user-avatar">
                           {avatarUrl ? <img src={avatarUrl} alt={person?.name || personRole} /> : <span>{person?.name?.slice(0, 2) || 'PP'}</span>}
@@ -299,13 +307,6 @@ function ManageJobs() {
                           <span>{personRole}</span>
                           <strong>{person?.name || 'Unknown creator'}</strong>
                         </div>
-                      </div>
-                    </div>
-
-                    <aside className="action-panel">
-                      <div className="budget-section">
-                        <span className="budget-label">Mission budget</span>
-                        <CoinBadge amount={job.budget} size="lg" />
                       </div>
 
                       <div className="mj-actions">
@@ -317,7 +318,7 @@ function ManageJobs() {
                               onClick={() => handleUpdateStatus(job._id, 'accepted')}
                               className="btn-primary"
                             >
-                              <FiCheckCircle size={19} /> Accept project
+                              <FiCheckCircle size={15} /> Accept
                             </motion.button>
                             <motion.button
                               type="button"
@@ -325,15 +326,15 @@ function ManageJobs() {
                               onClick={() => handleUpdateStatus(job._id, 'cancelled')}
                               className="btn-secondary is-danger"
                             >
-                              Reject request
+                              Reject
                             </motion.button>
                           </>
                         )}
 
                         {job.status === 'accepted' && activeTab === 'received' && (
                           <div className="job-action-note">
-                            <strong>Mission in progress</strong>
-                            <span>Keep updating milestones</span>
+                            <strong>In progress</strong>
+                            <span>Update milestones above</span>
                           </div>
                         )}
 
@@ -348,18 +349,18 @@ function ManageJobs() {
                               }
                             }}
                           >
-                            <FiCheckCircle size={19} />
-                            {job.progressStage === 'SUBMITTED' ? 'Verify & pay' : 'Mark as completed'}
+                            <FiCheckCircle size={15} />
+                            {job.progressStage === 'SUBMITTED' ? 'Verify & pay' : 'Mark completed'}
                           </motion.button>
                         )}
 
                         {job.status === 'completed' && (
                           <div className="status-completed-pill">
-                            <FiCheckCircle size={20} /> Mission completed
+                            <FiCheckCircle size={14} /> Completed
                           </div>
                         )}
                       </div>
-                    </aside>
+                    </footer>
                   </motion.article>
                 );
               })}

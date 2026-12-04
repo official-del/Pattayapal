@@ -164,7 +164,7 @@ export default function AdminWorkForm() {
     } finally { setLoading(false); }
   };
 
-  if (pageLoading) return <PremiumLoader text="Loading Work Form..." subtext="กำลังดึงข้อมูล..." />;
+  if (pageLoading) return <PremiumLoader text="Loading Work Form..." subtext="Loading project details..." />;
 
   return (
     <div className="work-form-page fadeIn">
