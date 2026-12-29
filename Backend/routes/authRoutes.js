@@ -1,5 +1,6 @@
 import express from 'express';
 import multer from 'multer';
+import { facebookStart, facebookCallback, lineStart, lineCallback } from '../controller/authController.js';
 
 // ✅ นำเข้าฟังก์ชันสุดเทพจาก Controller ที่เราเพิ่งแก้ไป
 import { register, login, getProfile, verifyEmail } from '../controller/authController.js';
@@ -30,6 +31,10 @@ router.post('/register', authLimiter, register);
 router.post('/login', authLimiter, login);
 router.get('/profile', protect, getProfile); // 👈 ตัวนี้แหละที่ Navbar จะวิ่งมาขอข้อมูลล่าสุด!
 router.get('/verify-email/:token', verifyEmail);
+router.get('/facebook', facebookStart);
+router.get('/facebook/callback', facebookCallback);
+router.get('/line', lineStart);
+router.get('/line/callback', lineCallback);
 
 
 // ==========================================

@@ -5,32 +5,35 @@ const userSchema = new mongoose.Schema({
   name: { type: String, required: true, trim: true },
   nameKey: { type: String, unique: true, sparse: true, select: false },
   username: { type: String, unique: true, sparse: true, lowercase: true, trim: true },
-  email: { type: String, required: true, unique: true, lowercase: true, trim: true },
-  password: { type: String, required: true },
+  email: { type: String, unique: true, sparse: true, lowercase: true, trim: true },
+  password: { type: String },
   role: { type: String, enum: ['user', 'client', 'freelancer', 'admin'], default: 'user' },
-  
-  // ✉️ [NEW] Email Verification
+
+  // 🔐 Social login
+authProvider: { type: String, enum: ['local', 'facebook', 'line'], default: 'local' },
+facebookId: { type: String, unique: true, sparse: true },
+lineId: { type: String, unique: true, sparse: true },
+
+  // ✉️ Email Verification
   isEmailVerified: { type: Boolean, default: false },
   verificationToken: { type: String },
   verificationTokenExpires: { type: Date },
 
   // ✅ ระบบ Role & Community
-  profession: { 
-    type: String, 
+  profession: {
+    type: String,
     enum: [
-      'Photographer', 'Editor', 'Videographer', 'Director', 
-      'Production Design', 'Creative Content', 'Film Production', 
+      'Photographer', 'Editor', 'Videographer', 'Director',
+      'Production Design', 'Creative Content', 'Film Production',
       'Post Production', 'Digital Artist', 'General',
-      'AI Operations', 'AI Artist', 'AI Animator', 'AI Sound Designer', 
+      'AI Operations', 'AI Artist', 'AI Animator', 'AI Sound Designer',
       'AI 3D Artist', 'AI Director', 'AI Producer',
       'KOL', 'Influencer', 'Content Creator', 'Tutor'
-    ], 
-    default: 'General' 
+    ],
+    default: 'General'
   },
   isAvailableForHire: { type: Boolean, default: true },
-  busyDates: [{ type: String }], // Store dates as 'YYYY-MM-DD' for easy matching
 
-  // ✅ โบร๋เขียนตรงนี้ถูกเป๊ะแล้ว! Database พร้อมเก็บรูป
   profileImage: {
     url: { type: String, default: '' },
     publicId: { type: String, default: '' }
@@ -42,7 +45,7 @@ const userSchema = new mongoose.Schema({
   isOnline: { type: Boolean, default: false },
   lastSeen: { type: Date, default: Date.now },
   bio: { type: String, default: '', maxlength: 300 },
-  // ✅ ระบบเพื่อน
+
   friends: [{ type: mongoose.Schema.Types.ObjectId, ref: 'User' }],
   friendRequests: [
     {
@@ -52,7 +55,6 @@ const userSchema = new mongoose.Schema({
     }
   ],
 
-  // 📦 [NEW] Freelance Workspace Features
   serviceTags: [{ type: String }],
   servicePackages: [
     {
@@ -69,7 +71,6 @@ const userSchema = new mongoose.Schema({
     }
   ],
 
-  // 🎮 [NEW] Quests System
   claimedQuests: [
     {
       questId: { type: String, required: true },
@@ -84,39 +85,34 @@ const userSchema = new mongoose.Schema({
     }
   ],
   lastLoginDate: { type: Date },
-  canCreateQuest: { type: Boolean, default: false }, // 🌟 สิทธิ์ในการสร้างเควส (แอดมินหรือได้รับอนุญาต)
+  canCreateQuest: { type: Boolean, default: false },
 
-  // 🔋 [NEW] Gas System (Hire Energy)
   gas: { type: Number, default: 100, min: 0, max: 100 },
   lastGasRefill: { type: Date, default: Date.now },
 
-  // 🏆 [GAMIFICATION] Ranking System
   points: { type: Number, default: 0 },
-  rank: { 
-    type: String, 
-    enum: ['Bronze', 'Silver', 'Gold', 'Platinum', 'Diamond', 'Conqueror'], 
-    default: 'Bronze' 
+  rank: {
+    type: String,
+    enum: ['Bronze', 'Silver', 'Gold', 'Platinum', 'Diamond', 'Conqueror'],
+    default: 'Bronze'
   },
   totalEarnings: { type: Number, default: 0 },
   totalViews: { type: Number, default: 0 },
   activeFrame: { type: String, default: 'none' },
 
-  // 💰 [NEW] Wallet & Payments
   coinBalance: { type: Number, default: 0 },
   bankAccount: {
     bankName: { type: String, default: '' },
     accountName: { type: String, default: '' },
     accountNumber: { type: String, default: '' }
   },
-  
-  // 📍 [NEW] Contact & Basic Info (Redesign Match)
+
   phone: { type: String, default: '' },
   address: { type: String, default: '' },
   birthday: { type: Date },
   website: { type: String, default: '' },
   gender: { type: String, enum: ['Male', 'Female', 'Other', 'None'], default: 'None' },
 
-  // 💼 [NEW] Professional Experience
   experience: [
     {
       company: { type: String },
@@ -125,7 +121,6 @@ const userSchema = new mongoose.Schema({
       description: { type: String }
     }
   ],
-  // 🔬 [NEW] Skills & Proficiency
   skills: [
     {
       name: { type: String },
@@ -133,23 +128,26 @@ const userSchema = new mongoose.Schema({
       level: { type: Number, default: 0, min: 0, max: 100 }
     }
   ],
-  // 🛡️ [NEW] Token Versioning for Security
+
   tokenVersion: { type: Number, default: 0 },
 
-  // 📅 [NEW] Availability Calendar
-  busyDates: [{ type: String }] // เก็บเป็น "YYYY-MM-DD" strings
+  // 📅 Availability Calendar (ประกาศครั้งเดียว) เก็บเป็น "YYYY-MM-DD"
+  busyDates: [{ type: String }]
 
 }, { timestamps: true });
 
-// 🔒 เข้ารหัสผ่านอัตโนมัติก่อนบันทึกลง Database
 userSchema.pre('validate', function (next) {
+  if (this.authProvider === 'local' && (!this.email || !this.password)) {
+    return next(new Error('Email and password are required.'));
+  }
   if (this.isNew || this.isModified('name')) {
     this.name = String(this.name || '').replace(/\s+/g, ' ').trim();
     this.nameKey = this.name.toLowerCase();
   }
-  if (this.isNew || this.isModified('email')) {
-    this.email = String(this.email || '').trim().toLowerCase();
+  if (this.email && (this.isNew || this.isModified('email'))) {
+    this.email = String(this.email).trim().toLowerCase();
   }
+  if (!this.email) this.email = undefined; // กันเก็บสตริงว่างที่ชน unique
   if (this.username && (this.isNew || this.isModified('username'))) {
     this.username = String(this.username).trim().toLowerCase();
   }
@@ -157,24 +155,17 @@ userSchema.pre('validate', function (next) {
 });
 
 userSchema.pre('save', async function (next) {
-  // 🕵️ เช็คเฉพาะเมื่อมีการแก้รหัสผ่านจริงๆ เท่านั้น
-  if (this.isModified('password')) {
-    // ป้องกันกรณีที่ password เป็นค่าว่างหรือไม่ได้ตั้งใจส่งมา
-    if (this.password) {
-      this.password = await bcrypt.hash(this.password, 10);
-      
-      // 🛡️ เพิ่มเวอร์ชัน Token เฉพาะเมื่อเป็นการ "เปลี่ยนรหัสผ่าน" ของยูสเซอร์เดิม
-      // ถ้าเป็นยูสเซอร์ใหม่ (isNew) ไม่ต้องเพิ่ม เพราะเพิ่งได้บัตรใบแรก
-      if (!this.isNew) {
-        this.tokenVersion = (this.tokenVersion || 0) + 1;
-      }
+  if (this.isModified('password') && this.password) {
+    this.password = await bcrypt.hash(this.password, 10);
+    if (!this.isNew) {
+      this.tokenVersion = (this.tokenVersion || 0) + 1;
     }
   }
   next();
 });
 
-// 🚀 [เพิ่มใหม่] ฟังก์ชันสำหรับเช็ครหัสผ่านตอน Login (ห้ามลืมตัวนี้!)
 userSchema.methods.matchPassword = async function (enteredPassword) {
+  if (!this.password) return false;
   return await bcrypt.compare(enteredPassword, this.password);
 };
 

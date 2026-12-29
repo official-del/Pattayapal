@@ -906,3 +906,71 @@ body:has(.auth-shell) {
   background-size: 24px 24px;
 }
 }
+.auth-divider {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  color: var(--text-muted);
+  font-size: var(--text-sm);
+  font-weight: 700;
+}
+
+.auth-divider::before,
+.auth-divider::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: rgba(255, 255, 255, 0.14);
+}
+
+.auth-social-btn {
+  box-sizing: border-box;
+  width: 100%;
+  min-height: 54px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 0 16px;
+  border: 2px solid #000;
+  border-radius: var(--radius-md);
+  background: #1877f2;
+  color: #fff;
+  font-family: Silkscreen, monospace;
+  font-size: 0.9rem;
+  text-align: center;
+  text-decoration: none;
+  text-transform: uppercase;
+  box-shadow: 4px 4px 0 #000;
+  transition: transform 0.16s ease, box-shadow 0.16s ease;
+}
+
+.auth-social-btn svg {
+  flex: 0 0 auto;
+}
+
+.auth-social-btn:hover {
+  transform: translate(-2px, -2px);
+  box-shadow: 6px 6px 0 #000;
+}
+
+.auth-social-btn:active {
+  transform: translate(1px, 1px);
+  box-shadow: 2px 2px 0 #000;
+}
+
+.auth-social-btn:focus-visible,
+.auth-submit:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: 3px;
+}
+
+@media (max-width: 400px) {
+  .auth-social-btn {
+    min-height: 40px;
+    font-size: 11px;
+  }
+}
+.auth-social-btn.is-line {
+  background: #06c755;
+}

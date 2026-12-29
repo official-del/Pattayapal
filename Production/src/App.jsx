@@ -1,6 +1,7 @@
 import { lazy, Suspense, useState, useEffect } from 'react';
 import { Routes, Route, useLocation, Navigate, useNavigate } from 'react-router-dom';
 import { SocketProvider } from './context/SocketContext';
+import AuthCallback from './pages/AuthCallback';
 import Navbar from './components/Navbar';
 import PremiumLoader from './components/PremiumLoader';
 import { play8BitClick } from './utils/soundEffects';
@@ -241,6 +242,7 @@ function App() {
         <Route path="/login" element={<UserAuth />} />
         <Route path="/auth" element={<Navigate to="/login" replace />} />
         <Route path="/verify-email/:token" element={<VerifyEmail />} />
+        <Route path="/auth/callback" element={<AuthCallback />} />
 
         {/* ── Admin Routes ── */}
         <Route path="/admin/login" element={<AdminLogin />} />

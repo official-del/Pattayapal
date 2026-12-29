@@ -16,7 +16,9 @@ import {
   FiCheck,
   FiEye,
   FiEyeOff,
+  FiFacebook,
 } from 'react-icons/fi';
+import { FaLine } from 'react-icons/fa6';
 import PremiumLoader from '../components/PremiumLoader';
 import { CONFIG } from '../utils/config';
 import { walletAPI } from '../utils/api';
@@ -86,6 +88,23 @@ export default function UserAuth() {
   const [rolePickerOpen, setRolePickerOpen] = useState(false);
   const [showPassword, setShowPassword] = useState(false);
   const rolePickerRef = useRef(null);
+
+  useEffect(() => {
+    const err = new URLSearchParams(location.search).get('error');
+    if (!err) return;
+    const map = {
+      state: 'การยืนยันความปลอดภัยไม่ผ่าน กรุณาลองใหม่',
+      token: 'เข้าสู่ระบบด้วย Facebook ไม่สำเร็จ',
+      profile: 'ดึงข้อมูลโปรไฟล์ไม่สำเร็จ',
+      email_unverified: 'อีเมลนี้สมัครไว้แล้วแต่ยังไม่ยืนยัน กรุณายืนยันอีเมลก่อน',
+      config: 'ระบบ Facebook Login ยังไม่ได้ตั้งค่า',
+      server: 'เกิดข้อผิดพลาดที่เซิร์ฟเวอร์',
+      line_config: 'ระบบ LINE Login ยังไม่ได้ตั้งค่า',
+      line_failed: 'เข้าสู่ระบบด้วย LINE ไม่สำเร็จ',
+      email_exists: 'อีเมลนี้มีบัญชีอยู่แล้ว กรุณาเข้าสู่ระบบด้วยวิธีเดิม',
+    };
+    setErrorMsg(map[err] || 'เข้าสู่ระบบไม่สำเร็จ');
+  }, [location.search]);
 
   useEffect(() => {
     const token = getToken();
@@ -481,6 +500,17 @@ export default function UserAuth() {
                 </>
               )}
             </motion.button>
+            <div className="auth-divider">OR</div>
+
+            <a className="auth-social-btn" href={`${CONFIG.API_BASE_URL}/api/auth/facebook`}>
+              <FiFacebook aria-hidden="true" />
+              <span>Continue with Facebook</span>
+            </a>
+
+            <a className="auth-social-btn is-line" href={`${CONFIG.API_BASE_URL}/api/auth/line`}>
+              <FaLine aria-hidden="true" />
+              <span>Continue with LINE</span>
+            </a>
           </form>
 
           <p className="auth-footer-note">
