@@ -53,10 +53,10 @@ const quickActions = [
 ];
 
 const socialLinks = [
-  { label: 'Facebook', icon: <FiFacebook />, href: '#' },
+  { label: 'Facebook', icon: <FiFacebook />, href: 'https://web.facebook.com/Pattayapal/?_rdc=1&_rdr#' },
   { label: 'Instagram', icon: <FiInstagram />, href: '#' },
   { label: 'X', icon: <FiTwitter />, href: '#' },
-  { label: 'YouTube', icon: <FiYoutube />, href: '#' },
+  { label: 'YouTube', icon: <FiYoutube />, href: 'https://www.youtube.com/@pattayapal3450' },
 ];
 
 function Footer() {

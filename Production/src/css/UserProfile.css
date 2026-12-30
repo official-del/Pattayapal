@@ -1301,3 +1301,162 @@
     min-height: 30px !important;
   }
 }
+
+/* ═══════════════════════════════════════════════════════════
+   9) FLUID SIZING — วางต่อท้ายไฟล์ (ปรับเฉพาะขนาด ไม่เปลี่ยนดีไซน์)
+   ═══════════════════════════════════════════════════════════ */
+@media (min-width: 401px) and (max-width: 1440px) {
+  .profile-page { --pf-cover-h: clamp(108px, calc(57.05px + 12.705vw), 240px); --pf-avatar: clamp(80px, calc(61.47px + 4.620vw), 128px); --pf-gap: clamp(10px, calc(4.60px + 1.347vw), 24px); --pf-side: clamp(250px, 23.4vw, 300px); font-size: clamp(13px, calc(12.23px + 0.192vw), 15px); }
+  .pf-shell { padding: var(--pf-gap) var(--pf-gap) clamp(24px, calc(14.74px + 2.310vw), 48px); }
+  .pf-card { padding: clamp(14px, calc(8.60px + 1.347vw), 28px); }
+  .pf-card.pf-work, .pf-card.pf-pkg { padding: 0; }
+  .pf-calendar-card { padding: clamp(8px, calc(4.91px + 0.770vw), 16px); }
+  .pf-card-title { margin-bottom: clamp(12px, calc(8.91px + 0.770vw), 20px); font-size: clamp(14px, calc(12.84px + 0.289vw), 17px); }
+  .pf-muted-line, .pf-handle { font-size: clamp(12px, calc(11.23px + 0.192vw), 14px); }
+
+  .pf-hero-bar { gap: clamp(12px, calc(7.37px + 1.155vw), 24px); padding: calc(var(--pf-avatar) / 2 + clamp(10px, calc(8.46px + 0.385vw), 14px)) clamp(14px, calc(5.51px + 2.117vw), 36px) clamp(12px, calc(5.82px + 1.540vw), 28px); }
+  .pf-identity h1 { font-size: clamp(20px, calc(17.68px + 0.577vw), 26px); }
+  .pf-presence { font-size: clamp(11px, calc(10.23px + 0.192vw), 13px); }
+  .pf-avatar-fallback { font-size: clamp(32px, calc(25.82px + 1.540vw), 48px); }
+  .pf-stats { gap: clamp(22px, calc(16.60px + 1.347vw), 36px); }
+  .pf-stats dd { font-size: clamp(17px, calc(14.30px + 0.674vw), 24px); }
+  .pf-stats dt { font-size: clamp(10px, calc(9.23px + 0.192vw), 12px); }
+  .pf-social { gap: clamp(8px, calc(7.23px + 0.192vw), 10px); }
+  .pf-social-btn { width: clamp(32px, calc(28.91px + 0.770vw), 40px); height: clamp(32px, calc(28.91px + 0.770vw), 40px); font-size: clamp(15px, calc(13.84px + 0.289vw), 18px); }
+  .pf-btn { min-height: clamp(36px, calc(32.91px + 0.770vw), 44px); padding: 0 clamp(12px, calc(8.14px + 0.962vw), 22px); font-size: clamp(13px, calc(12.23px + 0.192vw), 15px); }
+
+  .pf-tab { height: clamp(44px, calc(38.60px + 1.347vw), 58px); padding: 0 clamp(12px, calc(9.68px + 0.577vw), 18px); font-size: clamp(13px, calc(12.23px + 0.192vw), 15px); }
+  .pf-tab svg { font-size: clamp(17px, calc(16.23px + 0.192vw), 19px); }
+
+  .pf-bio { font-size: clamp(13px, calc(12.23px + 0.192vw), 15px); }
+  .pf-rows > div { padding: clamp(8px, calc(6.84px + 0.289vw), 11px) 0; font-size: clamp(13px, calc(12.61px + 0.096vw), 14px); }
+  .pf-rank strong { font-size: clamp(17px, calc(15.07px + 0.481vw), 22px); }
+  .pf-rank span { font-size: clamp(12px, calc(11.23px + 0.192vw), 14px); }
+  .pf-friend-avatar { width: clamp(32px, calc(28.14px + 0.962vw), 42px); height: clamp(32px, calc(28.14px + 0.962vw), 42px); }
+  .pf-friend-name { font-size: clamp(13px, calc(12.23px + 0.192vw), 15px); }
+  .pf-availability { font-size: clamp(13px, calc(11.84px + 0.289vw), 16px); }
+  .pf-skills { gap: clamp(10px, calc(7.68px + 0.577vw), 16px); }
+  .pf-skills li > div:first-child { font-size: clamp(12px, calc(11.23px + 0.192vw), 14px); }
+
+  .pf-works, .pf-packages { gap: clamp(8px, calc(4.91px + 0.770vw), 16px); }
+  .pf-work-body { gap: clamp(6px, calc(4.46px + 0.385vw), 10px); padding: clamp(8px, calc(5.68px + 0.577vw), 14px) clamp(10px, calc(7.68px + 0.577vw), 16px); }
+  .pf-work-body h4 { font-size: clamp(12px, calc(10.84px + 0.289vw), 15px); }
+  .pf-work-body > div { font-size: clamp(10px, calc(9.23px + 0.192vw), 12px); }
+  .pf-work-featured .pf-work-body { padding: clamp(10px, calc(6.91px + 0.770vw), 18px) clamp(12px, calc(7.37px + 1.155vw), 24px); }
+  .pf-work-featured .pf-work-body h4 { font-size: clamp(15px, calc(12.30px + 0.674vw), 22px); }
+  .pf-work-featured .pf-work-body > div { font-size: clamp(11px, calc(9.84px + 0.289vw), 14px); }
+
+  .pf-pkg-body { gap: clamp(8px, calc(7.23px + 0.192vw), 10px); padding: clamp(12px, calc(11.23px + 0.192vw), 14px) clamp(12px, calc(10.46px + 0.385vw), 16px); }
+  .pf-pkg-head h4, .pf-pkg-title { font-size: clamp(14px, calc(13.23px + 0.192vw), 16px); }
+  .pf-price { font-size: clamp(13px, calc(12.61px + 0.096vw), 14px); }
+  .pf-pkg-meta, .pf-pkg-desc, .pf-pkg-features { font-size: clamp(12px, calc(11.61px + 0.096vw), 13px); }
+  .pf-pkg-actions .pf-btn { padding: 0 clamp(8px, calc(7.23px + 0.192vw), 10px); font-size: clamp(12px, calc(11.61px + 0.096vw), 13px); }
+  .pf-own-tag { min-height: clamp(36px, calc(32.91px + 0.770vw), 44px); font-size: clamp(12px, calc(11.23px + 0.192vw), 14px); }
+  .pf-icon-btn { width: clamp(36px, calc(32.91px + 0.770vw), 44px); height: clamp(36px, calc(32.91px + 0.770vw), 44px); font-size: clamp(15px, calc(13.84px + 0.289vw), 18px); }
+
+  .pf-timeline h4 { font-size: clamp(13px, calc(12.61px + 0.096vw), 14px); }
+  .pf-timeline strong, .pf-timeline p { font-size: clamp(11px, calc(10.61px + 0.096vw), 12px); }
+  .pf-feed-item { padding: clamp(10px, calc(6.14px + 0.962vw), 20px) clamp(10px, calc(4.60px + 1.347vw), 24px); }
+  .pf-empty { padding: clamp(32px, calc(19.65px + 3.080vw), 64px) clamp(16px, calc(12.91px + 0.770vw), 24px); }
+  .pf-empty svg { font-size: clamp(26px, calc(22.91px + 0.770vw), 34px); }
+  .pf-empty strong { font-size: clamp(15px, calc(13.84px + 0.289vw), 18px); }
+}
+
+@media (max-width: 400px) {
+  .profile-page { --pf-cover-h: clamp(91.8px, 27vw, 108px); --pf-avatar: clamp(68px, 20vw, 80px); --pf-gap: clamp(8.5px, 2.5vw, 10px); font-size: clamp(11px, 3.25vw, 13px); }
+  .pf-card { padding: clamp(11.9px, 3.5vw, 14px); }
+  .pf-card.pf-work, .pf-card.pf-pkg { padding: 0; }
+  .pf-calendar-card { padding: clamp(6.8px, 2vw, 8px); }
+  .pf-identity h1 { font-size: clamp(17px, 5vw, 20px); }
+  .pf-stats { gap: clamp(18.7px, 5.5vw, 22px); }
+  .pf-stats dd { font-size: clamp(14.4px, 4.25vw, 17px); }
+  .pf-social-btn { width: clamp(27.2px, 8vw, 32px); height: clamp(27.2px, 8vw, 32px); }
+  .pf-cover-actions .pf-btn { padding: 0 clamp(8.5px, 2.5vw, 10px); font-size: clamp(11px, 3.25vw, 13px); }
+  .pf-tab { padding: 0 clamp(10.2px, 3vw, 12px); }
+  .pf-pkg-body { padding: clamp(10.2px, 3vw, 12px); }
+  .pf-pkg-title, .pf-pkg-head h4 { font-size: clamp(11.9px, 3.5vw, 14px); }
+  .pf-price { font-size: clamp(11px, 3.25vw, 13px); }
+  .pf-pkg-actions .pf-btn { padding: 0 clamp(6.8px, 2vw, 8px); font-size: clamp(9.8px, 2.875vw, 11.5px); }
+}
+
+/* ═══════════════════════════════════════════════════════════
+   10) COMPACT MOBILE — ขนาดเท่าหน้า Login/Register (จอ ≤640px)
+   ═══════════════════════════════════════════════════════════ */
+@media (max-width: 640px) {
+  .profile-page { --pf-cover-h: 96px; --pf-avatar: 64px; --pf-gap: 8px; font-size: 12px; }
+  .pf-shell { padding: 8px 8px 24px; }
+  .pf-card { padding: 12px; }
+  .pf-card.pf-work, .pf-card.pf-pkg { padding: 0; }
+  .pf-calendar-card { padding: 8px; }
+  .pf-card-title { margin-bottom: 10px; font-size: 13px; }
+
+  .pf-hero-bar { gap: 8px; padding: calc(var(--pf-avatar) / 2 + 8px) 12px 10px; }
+  .pf-identity h1 { font-size: 22px; line-height: 1.2; }
+  .pf-handle, .pf-muted-line { font-size: 12px; }
+  .pf-presence, .pf-stats dt { font-size: 10px; }
+  .pf-stats { gap: 20px; }
+  .pf-stats dd { font-size: 16px; }
+  .pf-avatar-fallback { font-size: 24px; }
+  .pf-social-btn { width: 32px; height: 32px; font-size: 14px; border-radius: 8px; }
+  .pf-cover-actions { gap: 8px; padding: 0 12px 12px; }
+  .pf-btn { min-height: 36px; padding: 0 10px; font-size: 12px; }
+
+  .pf-tab { height: 38px; padding: 0 10px; font-size: 12px; }
+  .pf-tab svg { font-size: 15px; }
+
+  .pf-bio, .pf-rows > div, .pf-friend-name, .pf-availability { font-size: 12px; }
+  .pf-rows > div { padding: 6px 0; }
+  .pf-rank strong { font-size: 15px; }
+  .pf-rank span, .pf-skills li > div:first-child { font-size: 11px; }
+  .pf-friend-avatar { width: 32px; height: 32px; }
+  .pf-skills { gap: 8px; }
+
+  .pf-works, .pf-packages { gap: 8px; }
+  .pf-work-body, .pf-work-featured .pf-work-body { gap: 5px; padding: 8px 10px; }
+  .pf-work-body h4 { font-size: 12px; }
+  .pf-work-featured .pf-work-body h4 { font-size: 14px; }
+  .pf-work-body > div, .pf-work-featured .pf-work-body > div { font-size: 10px; padding-top: 5px; }
+
+  .pf-pkg-body { gap: 6px; padding: 10px; }
+  .pf-pkg-head h4, .pf-pkg-title { font-size: 13px; }
+  .pf-price { font-size: 12px; padding: 3px 8px; }
+  .pf-pkg-meta, .pf-pkg-desc, .pf-pkg-features { font-size: 11px; }
+  .pf-pkg-actions { gap: 6px; padding-top: 8px; }
+  .pf-pkg-actions .pf-btn, .pf-own-tag { min-height: 32px; font-size: 11.5px; padding: 0 8px; }
+  .pf-icon-btn { width: 32px; height: 32px; font-size: 14px; }
+
+  .pf-timeline h4 { font-size: 12px; }
+  .pf-timeline time, .pf-timeline strong, .pf-timeline p { font-size: 10px; }
+  .pf-feed-item { padding: 10px; }
+  .pf-empty { padding: 24px 12px; }
+  .pf-empty svg { font-size: 24px; }
+  .pf-empty strong { font-size: 14px; }
+  .pf-empty span { font-size: 11px; }
+
+  /* Modal แก้ไขโปรไฟล์ / แพ็กเกจ */
+  .profile-edit-overlay, .package-edit-overlay { padding: 8px !important; }
+  .profile-edit-modal { padding: 12px !important; }
+  .package-edit-modal { padding: 12px; }
+  .profile-edit-title { margin-bottom: 12px !important; font-size: 18px !important; }
+  .package-edit-heading { margin-bottom: 12px; padding-bottom: 10px; }
+  .package-edit-heading h3 { font-size: 16px; }
+  .profile-edit-form, .package-edit-form { gap: 10px !important; }
+  .profile-edit-section { padding: 10px; gap: 10px; }
+  .profile-edit-section-head h4 { font-size: 13px; }
+  .profile-edit-field { gap: 5px !important; }
+  .profile-edit-field label { font-size: 10px !important; }
+  .profile-edit-field input, .profile-edit-field select,
+  .profile-edit-field > div[style*="position: relative"] > div:first-child {
+    min-height: 36px;
+    padding: 0 8px !important;
+    font-size: 13px !important;
+  }
+  .profile-edit-field textarea { min-height: 72px; font-size: 13px !important; padding: 8px !important; }
+  .profile-edit-save, .profile-edit-cancel { min-height: 36px; font-size: 12px !important; }
+  .profile-edit-actions {
+    bottom: -12px;
+    gap: 8px !important;
+    margin: 4px -12px -12px !important;
+    padding: 10px 12px;
+  }
+}
